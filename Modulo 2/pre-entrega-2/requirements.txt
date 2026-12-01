@@ -1,0 +1,6 @@
+# Versiones verificadas con Python 3.12.3 en el entorno de Modulo 2.
+langchain==1.5.2
+langchain-core==1.8.5
+langchain-openai==1.8.5
+pydantic==2.14.4
+python-dotenv==1.2.4
