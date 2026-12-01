@@ -1,0 +1,29 @@
+Nébula Sistemas — Arquitectura de servicios y operación de infraestructura
+Documento interno ficticio. Alcance: plataforma de aplicaciones técnicas de la empresa.
+
+1. Componentes principales
+La arquitectura utiliza FastAPI para los servicios backend, PostgreSQL para persistencia, Redis para caché y Docker para contenerización. Los servicios exponen interfaces HTTP documentadas y separan la lógica de aplicación de las operaciones de almacenamiento. PostgreSQL conserva los registros que deben sobrevivir a reinicios; Redis acelera lecturas de datos que pueden reconstruirse. Cada contenedor ejecuta un proceso principal y recibe su configuración en tiempo de ejecución. Esta separación permite desplegar una aplicación sin incorporar su base de datos dentro de la misma imagen.
+
+2. Interfaces y validación
+Los endpoints de FastAPI validan las entradas antes de ejecutar operaciones de negocio. Los errores de formato se distinguen de los fallos de dependencias para facilitar el diagnóstico. Las respuestas no exponen trazas internas, rutas del servidor ni credenciales. Cada solicitud recibe un identificador de correlación que permite relacionar el evento de entrada con las consultas y registros posteriores. Las operaciones que modifican datos verifican permisos y mantienen un contrato explícito. Los cambios incompatibles de una interfaz se coordinan con sus consumidores antes del despliegue.
+
+3. Persistencia en PostgreSQL
+PostgreSQL almacena las entidades principales y utiliza transacciones para preservar la consistencia de las modificaciones relacionadas. Las conexiones se administran mediante un pool con límites definidos por servicio. El operador observa conexiones activas, consultas lentas y bloqueos antes de aumentar recursos sin diagnóstico. Las migraciones de esquema se versionan y se prueban con datos de ensayo. Una migración debe indicar si requiere detener escrituras y qué procedimiento permite recuperarse de un fallo. La aplicación no usa un usuario con privilegios administrativos para sus consultas cotidianas.
+
+4. Estrategia de caché en Redis
+Redis almacena resultados temporales con claves identificables y tiempos de expiración asociados al tipo de dato. La ausencia de una entrada debe poder resolverse consultando la fuente persistente. La aplicación define cómo invalidar la caché cuando cambia un registro y evita guardar secretos o información sensible sin una justificación revisada. Si Redis deja de responder, se evalúa la posibilidad de operar con mayor latencia consultando PostgreSQL. Esa degradación debe observarse para no convertir un fallo de caché en una sobrecarga no controlada de la base de datos.
+
+5. Contenedores y configuración
+Docker empaqueta los servicios backend con sus dependencias reproducibles. Las imágenes se construyen desde archivos versionados y no incluyen contraseñas, certificados privados ni archivos de respaldo. Los contenedores se ejecutan con permisos limitados y montan únicamente los volúmenes necesarios. Los datos persistentes se ubican fuera del sistema de archivos efímero del contenedor. Los identificadores de imagen permiten relacionar una ejecución con la versión de código desplegada. El equipo prueba el arranque y la conectividad en un entorno previo antes de mover una versión a producción.
+
+6. Red y exposición
+Las aplicaciones públicas reciben tráfico por el punto de entrada autorizado; PostgreSQL y Redis no se exponen directamente a Internet. Las reglas de red permiten solo los flujos necesarios entre componentes. Los nombres internos se resuelven mediante la configuración de cada entorno y no se codifican direcciones particulares en el código fuente. El cifrado de transporte se aplica a las conexiones que lo requieren y se verifica la identidad del destino. Un cambio en reglas de acceso se revisa junto con el inventario de servicios para evitar abrir puertos sin un consumidor identificado.
+
+7. Supervisión y disponibilidad
+Cada backend ofrece comprobaciones de vida y de preparación con responsabilidades distintas. La prueba de vida indica que el proceso responde; la de preparación informa si puede atender solicitudes útiles. Las métricas incluyen latencia, errores, uso de memoria y saturación de conexiones. Los registros contienen identificadores y clases de error, sin cuerpos completos que puedan incorporar datos sensibles. La supervisión correlaciona fallos de aplicación con eventos de PostgreSQL, Redis y del host. Reiniciar un contenedor puede recuperar disponibilidad, pero no reemplaza la investigación de la causa.
+
+8. Despliegues y reversión
+Antes de desplegar se comprueban configuración, secretos requeridos y compatibilidad con el esquema de datos. El cambio se realiza de manera controlada, observando métricas y comprobaciones funcionales. Una reversión de aplicación solo es segura si el esquema y los datos siguen siendo compatibles con la versión anterior. Las migraciones destructivas requieren un plan adicional y una copia válida. El responsable registra la versión, la hora del cambio y los indicadores observados. Si aumenta la tasa de error, se detiene la expansión del despliegue y se evalúa la reversión o contención.
+
+9. Capacidad y mantenimiento
+La planificación de capacidad se basa en carga observada y crecimiento de datos, no únicamente en el uso instantáneo de CPU. Se revisan espacio disponible, presión de memoria, conexiones y tamaños de caché. Las actualizaciones del sistema se prueban antes de aplicarse y cuentan con una ventana de mantenimiento. Los certificados y componentes próximos a vencer generan avisos preventivos. El inventario relaciona cada servicio con su propietario, repositorio y dependencias. Ante una incidencia que afecte varias capas, el equipo de infraestructura coordina el diagnóstico y solicita apoyo del equipo de desarrollo para interpretar el comportamiento del backend.

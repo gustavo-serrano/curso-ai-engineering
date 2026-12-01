@@ -1,0 +1,29 @@
+Nébula Sistemas — Clasificación, respuesta y cierre de incidentes técnicos
+Documento interno ficticio. Alcance: servicios backend, almacenamiento, identidad y conectividad.
+
+1. Clasificación de criticidad
+Los incidentes se clasifican en criticidad baja, media y alta. La criticidad baja corresponde a problemas menores sin impacto significativo sobre la operación. La criticidad media describe degradación parcial, advertencias persistentes o fallos que afectan una función relevante mientras existe una alternativa operativa. La criticidad alta corresponde a caída del servicio, errores críticos generalizados, pérdida de datos o impacto severo sobre el acceso. La clasificación se revisa cuando aparece evidencia nueva; no se mantiene una prioridad menor solo porque el primer aviso parecía limitado.
+
+2. Respuesta inicial y escalamiento
+El tiempo máximo de respuesta inicial ante incidentes críticos es de 15 minutos desde su detección. Respuesta inicial significa reconocer el incidente, asignar un responsable y comenzar el diagnóstico; no garantiza su resolución en ese plazo. Los incidentes de criticidad alta requieren escalamiento al equipo de infraestructura. La persona que recibe el aviso registra el servicio afectado, la hora, el impacto conocido y las primeras comprobaciones. Si no obtiene confirmación del responsable de guardia, utiliza el canal alternativo definido por el equipo para evitar que el aviso quede sin atención.
+
+3. Apertura y evidencia
+Cada incidente tiene un identificador único y una línea temporal de acciones. El registro inicial incluye síntomas observables y separa hechos confirmados de hipótesis. Se conservan eventos relevantes antes de reiniciar procesos o modificar configuración. Los logs se recopilan con acceso limitado y se eliminan contraseñas, tokens y datos personales innecesarios. Las capturas deben mostrar el error técnico sin exponer secretos. Si falta información, se solicita al informante la hora aproximada y la operación afectada, evitando pedir archivos completos cuando una evidencia reducida resulta suficiente.
+
+4. Diagnóstico por capas
+El diagnóstico comienza verificando alcance y cambios recientes. Se comprueba si el punto de entrada responde, si FastAPI puede atender solicitudes, si PostgreSQL acepta conexiones y si Redis está disponible. Los errores de autenticación, tiempos de espera y agotamiento de conexiones requieren acciones diferentes. Una prueba aislada no debe considerarse prueba de recuperación de todos los usuarios. El equipo compara métricas antes y después del inicio del incidente e identifica si el problema coincide con un despliegue, una migración o una variación de carga.
+
+5. Contención y continuidad
+La contención busca reducir el impacto sin destruir evidencia ni introducir riesgos mayores. Puede incluir detener un despliegue, limitar una operación problemática, aislar un componente o volver a una versión compatible. Antes de ejecutar un cambio destructivo se confirma su alcance y se conserva una alternativa recuperable. Desactivar controles de seguridad para recuperar disponibilidad requiere evaluar consecuencias y documentar la decisión; no es una solución automática. Si Redis falla y el backend admite consultar la base persistente, se observa que esa alternativa no sature PostgreSQL.
+
+6. Coordinación técnica
+El equipo de infraestructura coordina los incidentes que afectan hosts, redes, contenedores o varios servicios simultáneamente. Desarrollo analiza errores del backend y propone correcciones del código o de las consultas. El propietario de datos participa cuando existen inconsistencias o riesgos de pérdida de información. Se asigna una persona para coordinar acciones y evitar que dos operadores realicen cambios incompatibles. Los participantes registran lo que ejecutaron y su resultado. El canal de coordinación mantiene mensajes breves con hechos, decisiones y próximos pasos, sin difundir credenciales ni conjuntos completos de datos.
+
+7. Recuperación del servicio
+Una vez contenida la causa, el equipo aplica la solución elegida y comprueba operaciones representativas. Si es necesaria una restauración, utiliza el procedimiento de backups y confirma el punto recuperable antes de reemplazar datos. Los servicios se habilitan gradualmente mientras se observan latencia, errores y consistencia. La desaparición de una alerta no demuestra por sí sola que todas las funciones estén disponibles. El responsable solicita la validación del propietario del servicio y documenta cualquier degradación residual. Si la solución no funciona, se vuelve a la fase de diagnóstico sin marcar el incidente como resuelto.
+
+8. Comunicación y cierre
+Las actualizaciones describen el impacto técnico confirmado y las medidas en curso. No se comunica una hora de recuperación sin una base verificable. Al cerrar, se registra la causa conocida, los sistemas afectados, las acciones aplicadas y la evidencia de recuperación. Si todavía no se conoce la causa raíz, se crea una tarea de investigación en lugar de atribuirla a una hipótesis. El cierre incluye las limitaciones observadas, los cambios temporales pendientes de retirar y la persona responsable de cada seguimiento. La línea temporal permite reconstruir cuándo se detectó, respondió y recuperó el servicio.
+
+9. Aprendizaje y prevención
+Después de un incidente de criticidad alta se revisan las decisiones y las oportunidades de mejora con un enfoque técnico. El análisis distingue el desencadenante de las condiciones que ampliaron el impacto. Las acciones preventivas tienen responsable y criterio de verificación: una alerta nueva debe probarse y una guía modificada debe poder seguirse. Los ejercicios periódicos comprueban contactos, accesos de guardia y disponibilidad de respaldos sin afectar producción. Los indicadores de respuesta se utilizan para mejorar el procedimiento, manteniendo explícita la diferencia entre tiempo de reconocimiento y tiempo de resolución.

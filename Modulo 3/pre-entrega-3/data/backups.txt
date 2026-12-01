@@ -1,0 +1,29 @@
+Nébula Sistemas — Procedimiento de copias de seguridad y recuperación
+Documento interno ficticio. Alcance: información técnica de producción y configuración recuperable.
+
+1. Frecuencia y conservación
+Las copias de seguridad o backups automáticos se realizan cada 24 horas. El planificador ejecuta el trabajo diario en una ventana de menor actividad y registra el inicio, la finalización y el identificador del conjunto generado. La conservación de los respaldos históricos es de 30 días. Al superar ese plazo, el sistema elimina las copias vencidas mediante una política controlada que conserva las evidencias de ejecución. La programación no depende de que una persona recuerde iniciar el proceso. Si una tarea no se ejecuta, se genera una alerta para el equipo de infraestructura.
+
+2. Alcance del respaldo
+El inventario incluye las bases de datos PostgreSQL, los archivos que necesitan persistencia y la configuración declarativa de los servicios. Las imágenes Docker se pueden reconstruir desde los archivos versionados y el registro autorizado; no sustituyen el respaldo de datos. Redis se utiliza como caché y su contenido puede regenerarse, salvo una excepción técnica expresamente documentada. El propietario de cada aplicación declara sus dependencias y comprueba que los elementos necesarios para recuperar el servicio estén cubiertos. Antes de incorporar un nuevo volumen persistente se actualiza el inventario.
+
+3. Consistencia de las copias
+La extracción de PostgreSQL se realiza con herramientas que producen un estado coherente de la base. No se considera válida una copia directa de archivos de una instancia en funcionamiento sin coordinación del motor. Cuando una operación abarca varios sistemas, se registra el punto de consistencia y el orden de recuperación. El proceso verifica el resultado de la herramienta, la existencia del archivo y su tamaño razonable. Un archivo presente no demuestra por sí mismo que la copia sea utilizable; también se revisa su integridad y se realizan restauraciones de prueba.
+
+4. Protección del almacenamiento
+Los respaldos se almacenan cifrados en un destino separado del servicio original. Las credenciales que permiten escribir copias no deben conceder acceso administrativo general al sistema productivo. El acceso de lectura se limita al personal encargado de recuperación y requiere aprobación según la política de seguridad. Las claves de cifrado se custodian separadamente y se incluye su disponibilidad en los ejercicios de restauración. No se copian archivos de respaldo a equipos personales ni a ubicaciones de intercambio sin control. Las transferencias utilizan canales cifrados y registran su resultado.
+
+5. Verificación diaria
+Cada ejecución publica un resumen con fecha, conjunto protegido, duración y estado. La supervisión compara el último respaldo válido con el calendario esperado y detecta trabajos ausentes, incompletos o demasiado antiguos. El operador revisa errores de almacenamiento, conectividad y espacio antes de repetir una tarea fallida. Reejecutar no debe ocultar el fallo original ni sobrescribir una copia válida con un archivo parcial. Los objetos temporales se distinguen de los conjuntos confirmados. Solo después de las verificaciones se marca la copia como disponible para recuperación.
+
+6. Restauraciones de prueba
+Se realizan pruebas de restauración mensuales en un entorno aislado. El ejercicio selecciona un conjunto conservado, recupera los datos y verifica operaciones representativas de la aplicación. Las comprobaciones incluyen acceso a tablas, consistencia de relaciones, archivos necesarios y conectividad del backend. Se registran los tiempos observados y los pasos que requirieron intervención manual. No se utiliza producción como destino de una prueba. Al finalizar se retiran datos temporales y credenciales del entorno de ensayo, y el responsable documenta si el respaldo resultó realmente recuperable.
+
+7. Solicitud de recuperación
+La solicitud identifica el servicio afectado, el período requerido y el motivo de la restauración. Antes de actuar, infraestructura confirma con el propietario qué datos pueden reemplazarse y si es necesario conservar una copia del estado actual. Se elige un conjunto válido dentro de los 30 días de conservación y se verifica que sus claves estén disponibles. La restauración comienza en un destino separado cuando existe riesgo de sobrescribir información útil. Si no existe una copia del período solicitado, se informa la limitación y no se promete una recuperación que no puede demostrarse.
+
+8. Ejecución y validación
+El operador prepara los recursos, restaura PostgreSQL y recupera los archivos persistentes según el orden documentado. Después conecta los servicios de aplicación con credenciales limitadas y valida consultas representativas. El propietario revisa el resultado funcional antes de autorizar el cambio de tráfico. Si la comprobación falla, se mantiene el servicio aislado y se conserva la evidencia para decidir otro punto de restauración. El cierre incluye la copia utilizada, las acciones realizadas y cualquier diferencia encontrada respecto del estado esperado. Una tarea terminada técnicamente no equivale a una recuperación aceptada.
+
+9. Cambios y responsabilidades
+Los cambios de esquema, almacenamiento o cifrado requieren revisar el procedimiento de recuperación. El equipo de desarrollo informa las dependencias nuevas e infraestructura mantiene el planificador y el destino de respaldos. Los responsables prueban las instrucciones cuando cambia una herramienta y evitan depender de pasos que solo conoce una persona. La documentación incluye cómo comprobar la integridad y cómo detectar una copia incompleta. Los incidentes que afecten la capacidad de recuperación se clasifican por su impacto técnico y se atienden mediante el procedimiento de incidentes. Este documento no fija objetivos de recuperación distintos de las reglas expresamente indicadas.
