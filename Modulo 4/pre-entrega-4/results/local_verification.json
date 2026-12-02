@@ -1,0 +1,31 @@
+{
+  "kind": "real-local-model-no-pinecone",
+  "embedding": {
+    "model": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "dimension": 384,
+    "normalized": true,
+    "max_tokens": 512,
+    "prefixes": [
+      "passage: ",
+      "query: "
+    ]
+  },
+  "documents": 8,
+  "chunks": 21,
+  "chunks_by_source": {
+    "asyncio.md": 3,
+    "backups.md": 2,
+    "docker.md": 2,
+    "fastapi.md": 2,
+    "pinecone.md": 3,
+    "postgresql.md": 3,
+    "redis.md": 3,
+    "seguridad.md": 3
+  },
+  "minimum_chunk_tokens": 120,
+  "maximum_chunk_tokens": 448,
+  "validated_document_embeddings": 21,
+  "validated_query_embeddings": 1,
+  "corpus_version": "930479d2dd403a738fb04d811bd2e41ff512e4d2b3cf3e72a16140c1693ba447"
+}

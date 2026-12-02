@@ -1,0 +1,111 @@
+{
+  "unit": "chunk_id",
+  "corpus_version": "930479d2dd403a738fb04d811bd2e41ff512e4d2b3cf3e72a16140c1693ba447",
+  "label_policy": "Juicios de relevancia definidos por evidencia textual antes de recuperar. Un chunk es relevante si pertenece a una fuente indicada y contiene una de las anclas completas. Revisar golden_set.json antes de ejecutar evaluación. No expandir etiquetas según resultados.",
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "semantic",
+      "question": "¿Cómo impido que una lectura síncrona lenta congele las demás tareas de una aplicación asíncrona?",
+      "sources": [
+        "asyncio.md",
+        "fastapi.md"
+      ],
+      "anchors": [
+        "asyncio.to_thread permite trasladar",
+        "puede utilizarse asyncio.to_thread"
+      ],
+      "relevant_chunk_ids": [
+        "asyncio:001:d53d7fe53df7f0b4",
+        "fastapi:002:f466a62af66b68fc"
+      ],
+      "expected_documents": [
+        "asyncio.md",
+        "fastapi.md"
+      ]
+    },
+    {
+      "id": "q2",
+      "kind": "exact",
+      "question": "¿Cómo se usan SET EX y el TTL para evitar cache stampede en Redis?",
+      "sources": [
+        "redis.md"
+      ],
+      "anchors": [
+        "SET clave valor EX segundos",
+        "agregar jitter al TTL"
+      ],
+      "relevant_chunk_ids": [
+        "redis:001:0056cc75ee859ff6"
+      ],
+      "expected_documents": [
+        "redis.md"
+      ]
+    },
+    {
+      "id": "q3",
+      "kind": "function",
+      "question": "¿Para qué sirven pg_dump -Fc y pg_restore y qué no garantizan sobre PITR?",
+      "sources": [
+        "postgresql.md",
+        "backups.md"
+      ],
+      "anchors": [
+        "pg_dump produce una copia lógica",
+        "pg_dump -Fc crea un respaldo lógico",
+        "La recuperación PITR combina"
+      ],
+      "relevant_chunk_ids": [
+        "backups:002:c0485d1f11d4c8d4",
+        "postgresql:002:ef664a5360f1596e",
+        "postgresql:003:af6f4842d35952c2"
+      ],
+      "expected_documents": [
+        "backups.md",
+        "postgresql.md"
+      ]
+    },
+    {
+      "id": "q4",
+      "kind": "paraphrase",
+      "question": "¿En qué se diferencian cuántos datos puedo perder y cuánto puedo tardar en volver a prestar servicio?",
+      "sources": [
+        "backups.md"
+      ],
+      "anchors": [
+        "RPO mide la pérdida máxima",
+        "RTO mide el tiempo objetivo"
+      ],
+      "relevant_chunk_ids": [
+        "backups:001:df09c2b2b0f5ba5d"
+      ],
+      "expected_documents": [
+        "backups.md"
+      ]
+    },
+    {
+      "id": "q5",
+      "kind": "multi_fragment",
+      "question": "¿Cómo mantengo alineados el namespace, las versiones del corpus y los reintentos de una ingesta Pinecone sin consultar chunks obsoletos?",
+      "sources": [
+        "pinecone.md",
+        "seguridad.md"
+      ],
+      "anchors": [
+        "Upsert, fetch y query deben usar",
+        "filtrar todas las consultas por corpus_version",
+        "Pinecone presenta consistencia eventual",
+        "El namespace debe derivarse de una configuración"
+      ],
+      "relevant_chunk_ids": [
+        "pinecone:001:85e354c4bc87e5bb",
+        "pinecone:002:154f8467fcfee5fb",
+        "seguridad:002:7cebeb21555de927"
+      ],
+      "expected_documents": [
+        "pinecone.md",
+        "seguridad.md"
+      ]
+    }
+  ]
+}

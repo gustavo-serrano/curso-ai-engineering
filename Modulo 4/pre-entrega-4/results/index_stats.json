@@ -1,0 +1,18 @@
+{
+  "index": "curso-rag-modulo4",
+  "namespace": "documentacion-tecnica",
+  "cloud": "aws",
+  "region": "us-east-1",
+  "stats": {
+    "namespaces": {
+      "documentacion-tecnica": {
+        "vector_count": 21
+      }
+    },
+    "index_fullness": 0.0,
+    "total_vector_count": 21,
+    "dimension": 384,
+    "metric": "cosine",
+    "vector_type": "dense"
+  }
+}

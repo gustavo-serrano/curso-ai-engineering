@@ -1,0 +1,12 @@
+{
+  "answer": "RPO (Recovery Point Objective) mide la pérdida máxima de datos aceptable expresada como tiempo, mientras que RTO (Recovery Time Objective) mide el tiempo objetivo para recuperar el servicio tras una interrupción. Por ejemplo, si se realiza una copia diaria sin otro mecanismo, una falla justo antes de la siguiente copia puede perder casi un día de cambios, pero el tiempo de recuperación es un objetivo independiente que depende del tamaño, la transferencia, la preparación del entorno y las verificaciones. Los objetivos deben acordarse con responsables del negocio antes de elegir herramientas o frecuencia de copia.",
+  "citations": [
+    "backups:001:df09c2b2b0f5ba5d"
+  ],
+  "sources": [
+    {
+      "chunk_id": "backups:001:df09c2b2b0f5ba5d",
+      "source": "backups.md"
+    }
+  ]
+}
