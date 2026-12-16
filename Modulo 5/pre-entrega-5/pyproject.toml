@@ -1,0 +1,22 @@
+[project]
+name = "coderhouse-pre-entrega-5"
+version = "0.1.0"
+description = "Agente cíclico asíncrono con herramientas y memoria SQLite"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["config.py", "database.py", "tools.py", "agent.py", "execution.py", "main.py", "demo.py"]

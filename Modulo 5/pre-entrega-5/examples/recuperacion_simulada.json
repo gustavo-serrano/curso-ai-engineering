@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-16T18:21:48.396489+00:00",
+  "mode": "simulado_modelo_guionado",
+  "thread_id": "ejemplo-error",
+  "recursion_limit": 10,
+  "events": [
+    {
+      "node": "input",
+      "role": "human",
+      "content": "Consultá P-9999 del cliente 102; si no existe, obtené su último pedido real."
+    },
+    {
+      "node": "model",
+      "role": "ai",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "inexistente-1",
+          "name": "detalle_pedido",
+          "args": {
+            "pedido_id": "P-9999"
+          }
+        }
+      ]
+    },
+    {
+      "node": "tools",
+      "role": "tool",
+      "content": "{\"ok\": false, \"error\": {\"code\": \"PEDIDO_NO_ENCONTRADO\", \"message\": \"Si conocés cliente_id, consultá buscar_pedidos y usá su ultimo_pedido_id; si no, pedí aclaración. No repitas el mismo ID inexistente.\", \"retryable\": false}}",
+      "tool_call_id": "inexistente-1",
+      "name": "detalle_pedido",
+      "status": "success"
+    },
+    {
+      "node": "model",
+      "role": "ai",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "corregir-1",
+          "name": "buscar_pedidos",
+          "args": {
+            "cliente_id": 102
+          }
+        }
+      ]
+    },
+    {
+      "node": "tools",
+      "role": "tool",
+      "content": "{\"ok\": true, \"cliente_id\": 102, \"nombre\": \"Ana López\", \"cantidad\": 3, \"total_centavos\": 1450000, \"moneda\": \"ARS\", \"ultimo_pedido_id\": \"P-1003\"}",
+      "tool_call_id": "corregir-1",
+      "name": "buscar_pedidos",
+      "status": "success"
+    },
+    {
+      "node": "model",
+      "role": "ai",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "detalle-1",
+          "name": "detalle_pedido",
+          "args": {
+            "pedido_id": "P-1003"
+          }
+        }
+      ]
+    },
+    {
+      "node": "tools",
+      "role": "tool",
+      "content": "{\"ok\": true, \"pedido_id\": \"P-1003\", \"cliente_id\": 102, \"fecha\": \"2026-12-14\", \"total_centavos\": 400000, \"moneda\": \"ARS\", \"estado\": \"enviado\"}",
+      "tool_call_id": "detalle-1",
+      "name": "detalle_pedido",
+      "status": "success"
+    },
+    {
+      "node": "model",
+      "role": "ai",
+      "content": "El cliente 102 tuvo 3 pedidos por ARS $14.500. El último es P-1003, del 14/12/2026, por ARS $4.000 y está enviado."
+    }
+  ],
+  "completed": true,
+  "tool_calls_count": 3,
+  "answer": "El cliente 102 tuvo 3 pedidos por ARS $14.500. El último es P-1003, del 14/12/2026, por ARS $4.000 y está enviado."
+}
