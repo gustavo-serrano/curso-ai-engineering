@@ -1,0 +1,22 @@
+[project]
+name = "coderhouse-pre-entrega-6"
+version = "0.1.0"
+description = "Orquestador jerárquico de investigación y análisis"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["state.py", "config.py", "models.py", "knowledge.py", "tools.py", "agents", "graph.py", "main.py"]

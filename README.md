@@ -10,8 +10,14 @@ Ejercicios y proyectos del curso AI Engineering de Coderhouse. Python, LLMs y ar
 | 3 | [Sistema RAG local](Modulo%203/pre-entrega-3/README.md) |
 | 4 | [Recuperación híbrida con Pinecone y BM25](Modulo%204/pre-entrega-4/README.md) |
 | **5** | **[Agente de razonamiento cíclico con memoria persistente](Modulo%205/pre-entrega-5/README.md)** |
+| **6** | **[Orquestador multi-agente de investigación y análisis](Modulo%206/pre-entrega-6/README.md)** |
 
 El módulo 5 incluye un StateGraph asíncrono, herramientas propias, memoria SQLite por `thread_id`,
 22 pruebas locales aprobadas y trazas de ejecución simuladas identificadas como tales.
 La integración con OpenAI está implementada; la ejecución con una API key con saldo y la traza
 de decisiones de un LLM real quedan pendientes. Consultar el README del módulo para reproducirlo.
+
+El módulo 6 utiliza un Supervisor y dos especialistas con LangGraph. Incluye 26 pruebas aprobadas,
+una [traza real con Ollama](Modulo%206/pre-entrega-6/examples/demo_ollama_real.json) y un
+[notebook de demostración ejecutado](Modulo%206/pre-entrega-6/demo.ipynb). Funciona con el modelo
+local `qwen2.5:3b`, sin necesitar una API key paga.

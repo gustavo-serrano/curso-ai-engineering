@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-16T20:51:24.169001+00:00",
+  "mode": "ollama_real",
+  "objective": "Investigá la diferencia entre búsqueda semántica e híbrida RRF. Usá el dataset de evaluación del módulo 4 para comparar hybrid contra semantic en Precision@5, Recall@5 y latencia. Recomendá si conviene adoptar el híbrido y explicá las limitaciones.",
+  "model": "qwen2.5:3b",
+  "status": "complete",
+  "answer": "La búsqueda semántica usa embeddings para recuperar documentos basándose en la similitud entre los mismos. Por otro lado, el híbrido RRF combina los rankings de búsqueda semántica y léxica mediante RRF, fusionando las posiciones de ambos rankings sin sumar directamente los scores de escalas distintas. En el experimento, se usaron pesos 0,5 para ambos métodos y un constante de 60. La búsqueda híbrida RRF tiene la ventaja de combinar las ventajas de ambas técnicas, pero no se observó una mejora empírica en este dataset de evaluación. Además, el tamaño reducido del Golden Set y la falta de repeticiones estadísticas limitan la generalización de los resultados. Por lo tanto, aunque el híbrido RRF no mostró una mejora en las métricas, no se puede afirmar que mejore las métricas medias. La conclusión debe expresar un empate en este dataset.\n\n| Método | Precision@5 | Recall@5 | Latencia media (ms) |\n|---|---:|---:|---:|\n| semantic | 0.3200 | 0.8333 | 242.31 |\n| bm25 | 0.2800 | 0.7667 | 2.90 |\n| hybrid | 0.3200 | 0.8333 | 238.15 |\n\nLa calidad media empata en este dataset. Dado que la búsqueda híbrida RRF no mostró una mejora empírica en este dataset de evaluación y teniendo en cuenta las limitaciones del experimento, no conviene adoptar el híbrido RRF como estrategia principal. Es preferible mantener la búsqueda semántica como método base, reconociendo que el híbrido no mejoró las métricas en este caso específico. Sin embargo, el híbrido puede ser una opción a considerar para futuros experimentos o en conjuntos de datos más amplios.\n\nLimitaciones: Sólo cinco preguntas del corpus de práctica; no generalizar. Latencia de una ejecución sin repeticiones estadísticas. La medición excluye inicialización y generación del LLM.\n\nFuentes:\n- [tecnica-recuperacion](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/README.md)\n- [experimento-modulo4](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/results/evaluation.json)",
+  "events": [
+    {
+      "node": "supervisor",
+      "decision": {
+        "next_agent": "researcher",
+        "instruction": "Realizar investigación sobre la diferencia entre búsqueda semántica e híbrida RRF usando el dataset de evaluación del módulo 4.",
+        "reason": "Faltan fuentes para trabajar en la investigación."
+      }
+    },
+    {
+      "node": "researcher",
+      "contribution": {
+        "agent": "researcher",
+        "revision": 1,
+        "based_on_revision": null,
+        "instruction": "Realizar investigación sobre la diferencia entre búsqueda semántica e híbrida RRF usando el dataset de evaluación del módulo 4.",
+        "sources": [
+          {
+            "source_id": "tecnica-recuperacion",
+            "title": "Búsqueda semántica, BM25 e híbrida RRF",
+            "text": "Material didáctico original basado en el módulo 4. La búsqueda semántica recupera documentos por cercanía entre embeddings y puede encontrar paráfrasis. BM25 ordena por evidencia léxica y es útil para identificadores y términos exactos. La búsqueda híbrida RRF fusiona las posiciones de ambos rankings, sin sumar directamente scores de escalas distintas. En el experimento se usaron pesos 0,5 y 0,5, constante 60, deduplicación por chunk_id y top-5. Una mejora teórica de cobertura no implica una mejora empírica: hay que medir sobre el mismo conjunto de preguntas.",
+            "reference": "https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/README.md",
+            "dataset_id": null
+          },
+          {
+            "source_id": "experimento-modulo4",
+            "title": "Dataset de evaluación de recuperación semántica, BM25 e híbrida",
+            "text": "El dataset modulo4-evaluacion contiene los resultados observados en la pre-entrega 4: cinco preguntas, tres métodos semantic, bm25 y hybrid, Precision@5, Recall@5 y latencia en milisegundos. La unidad es chunk_id. La herramienta del analista puede recalcular los promedios desde las quince filas originales del archivo evaluation_modulo4.json. Es una copia del informe versionado del módulo 4, no una evaluación nueva ni una consulta actual a Pinecone. Para recomendar una estrategia comparar hybrid (candidato) contra semantic (base), reconocer el tamaño reducido del Golden Set y no atribuir significancia a latencias de una ejecución.",
+            "reference": "https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/results/evaluation.json",
+            "dataset_id": "modulo4-evaluacion"
+          },
+          {
+            "source_id": "limites-evaluacion",
+            "title": "Cómo interpretar métricas y limitaciones del experimento",
+            "text": "En esta evaluación de recuperación, Precision@5 es relevantes recuperados dividido por cinco, y Recall@5 es relevantes recuperados dividido por relevantes etiquetados. Los promedios macro dan el mismo peso a cada pregunta. Sólo hay cinco consultas y juicios de relevancia acotados: no generalizar a todo RAG. La latencia excluye inicialización y generación; el orden fijo puede beneficiar cachés. No hubo repeticiones estadísticas ni pruebas de carga. Si los promedios de calidad empatan, la conclusión debe expresar empate en este dataset y evitar afirmar superioridad universal del método híbrido o del semántico.",
+            "reference": "https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/VERIFICATION.md",
+            "dataset_id": null
+          }
+        ],
+        "analysis": null,
+        "tool_name": "buscar_fuentes",
+        "tool_args": {
+          "query": "diferencia búsqueda semántica híbrida RRF dataset evaluación módulo 4"
+        },
+        "error": null
+      }
+    },
+    {
+      "node": "supervisor",
+      "decision": {
+        "next_agent": "analyst",
+        "instruction": "Calcular métricas de Precision@5, Recall@5 y latencia para el dataset de evaluación del módulo 4.",
+        "reason": "Las fuentes están listas, pero faltan cálculos válidos sobre las fuentes investigadas."
+      }
+    },
+    {
+      "node": "analyst",
+      "contribution": {
+        "agent": "analyst",
+        "revision": 1,
+        "based_on_revision": 1,
+        "instruction": "Calcular métricas de Precision@5, Recall@5 y latencia para el dataset de evaluación del módulo 4.",
+        "sources": [],
+        "analysis": {
+          "dataset_id": "modulo4-evaluacion",
+          "dataset_sha256": "161edcf4bad080fea87be9b15b08d9c4087d68c93936a8d9466ad0e8a1f4cb44",
+          "source_id": "experimento-modulo4",
+          "questions": 5,
+          "methods": [
+            {
+              "method": "semantic",
+              "precision_at_5": 0.32,
+              "recall_at_5": 0.8333333333333334,
+              "latency_ms": 242.30979999992996
+            },
+            {
+              "method": "bm25",
+              "precision_at_5": 0.28,
+              "recall_at_5": 0.7666666666666666,
+              "latency_ms": 2.902940008789301
+            },
+            {
+              "method": "hybrid",
+              "precision_at_5": 0.32,
+              "recall_at_5": 0.8333333333333334,
+              "latency_ms": 238.1531400140375
+            }
+          ],
+          "candidate": "hybrid",
+          "baseline": "semantic",
+          "precision_delta": 0.0,
+          "recall_delta": 0.0,
+          "latency_delta_ms": -4.156659985892475,
+          "quality_equal": true,
+          "limitations": [
+            "Sólo cinco preguntas del corpus de práctica; no generalizar.",
+            "Latencia de una ejecución sin repeticiones estadísticas.",
+            "La medición excluye inicialización y generación del LLM."
+          ]
+        },
+        "tool_name": "comparar_metricas",
+        "tool_args": {
+          "dataset_id": "modulo4-evaluacion",
+          "candidate": "hybrid",
+          "baseline": "semantic"
+        },
+        "error": null
+      }
+    },
+    {
+      "node": "supervisor",
+      "decision": {
+        "next_agent": "synthesize",
+        "instruction": "Redactar explicación y recomendación final basada en los resultados de análisis.",
+        "reason": "Los análisis ya están completos y no hay chequeos pendientes."
+      }
+    },
+    {
+      "node": "validation",
+      "approved": true,
+      "feedback": []
+    },
+    {
+      "node": "synthesize",
+      "final_answer": "La búsqueda semántica usa embeddings para recuperar documentos basándose en la similitud entre los mismos. Por otro lado, el híbrido RRF combina los rankings de búsqueda semántica y léxica mediante RRF, fusionando las posiciones de ambos rankings sin sumar directamente los scores de escalas distintas. En el experimento, se usaron pesos 0,5 para ambos métodos y un constante de 60. La búsqueda híbrida RRF tiene la ventaja de combinar las ventajas de ambas técnicas, pero no se observó una mejora empírica en este dataset de evaluación. Además, el tamaño reducido del Golden Set y la falta de repeticiones estadísticas limitan la generalización de los resultados. Por lo tanto, aunque el híbrido RRF no mostró una mejora en las métricas, no se puede afirmar que mejore las métricas medias. La conclusión debe expresar un empate en este dataset.\n\n| Método | Precision@5 | Recall@5 | Latencia media (ms) |\n|---|---:|---:|---:|\n| semantic | 0.3200 | 0.8333 | 242.31 |\n| bm25 | 0.2800 | 0.7667 | 2.90 |\n| hybrid | 0.3200 | 0.8333 | 238.15 |\n\nLa calidad media empata en este dataset. Dado que la búsqueda híbrida RRF no mostró una mejora empírica en este dataset de evaluación y teniendo en cuenta las limitaciones del experimento, no conviene adoptar el híbrido RRF como estrategia principal. Es preferible mantener la búsqueda semántica como método base, reconociendo que el híbrido no mejoró las métricas en este caso específico. Sin embargo, el híbrido puede ser una opción a considerar para futuros experimentos o en conjuntos de datos más amplios.\n\nLimitaciones: Sólo cinco preguntas del corpus de práctica; no generalizar. Latencia de una ejecución sin repeticiones estadísticas. La medición excluye inicialización y generación del LLM.\n\nFuentes:\n- [tecnica-recuperacion](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/README.md)\n- [experimento-modulo4](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/results/evaluation.json)",
+      "status": "complete"
+    }
+  ],
+  "model_calls": [
+    {
+      "role": "supervisor",
+      "estimated_input_tokens": 986,
+      "completed": true,
+      "usage": {
+        "input_tokens": 730,
+        "output_tokens": 64,
+        "total_tokens": 794
+      }
+    },
+    {
+      "role": "researcher",
+      "estimated_input_tokens": 234,
+      "completed": true,
+      "usage": {
+        "input_tokens": 186,
+        "output_tokens": 27,
+        "total_tokens": 213
+      }
+    },
+    {
+      "role": "supervisor",
+      "estimated_input_tokens": 1077,
+      "completed": true,
+      "usage": {
+        "input_tokens": 843,
+        "output_tokens": 74,
+        "total_tokens": 917
+      }
+    },
+    {
+      "role": "analyst",
+      "estimated_input_tokens": 551,
+      "completed": true,
+      "usage": {
+        "input_tokens": 451,
+        "output_tokens": 25,
+        "total_tokens": 476
+      }
+    },
+    {
+      "role": "supervisor",
+      "estimated_input_tokens": 1283,
+      "completed": true,
+      "usage": {
+        "input_tokens": 1234,
+        "output_tokens": 52,
+        "total_tokens": 1286
+      }
+    },
+    {
+      "role": "synthesis",
+      "estimated_input_tokens": 1385,
+      "completed": true,
+      "usage": {
+        "input_tokens": 1327,
+        "output_tokens": 376,
+        "total_tokens": 1703
+      }
+    }
+  ],
+  "token_usage": {
+    "calls_with_usage": 6,
+    "input_tokens": 4771,
+    "output_tokens": 618,
+    "all_calls_reported_usage": true
+  },
+  "limits": {
+    "recursion_limit": 24,
+    "max_delegations": 6,
+    "max_model_calls": 16
+  },
+  "mermaid": "---\nconfig:\n  flowchart:\n    curve: linear\n---\ngraph TD;\n\t__start__([<p>__start__</p>]):::first\n\tsupervisor(supervisor)\n\tresearcher(researcher)\n\tanalyst(analyst)\n\tvalidation(validation)\n\tsynthesize(synthesize)\n\tstop(stop)\n\t__end__([<p>__end__</p>]):::last\n\t__start__ --> supervisor;\n\tanalyst --> supervisor;\n\tresearcher --> supervisor;\n\tsupervisor -.-> analyst;\n\tsupervisor -.-> researcher;\n\tsupervisor -.-> stop;\n\tsupervisor -.-> validation;\n\tvalidation -.-> supervisor;\n\tvalidation -.-> synthesize;\n\tstop --> __end__;\n\tsynthesize --> __end__;\n\tclassDef default fill:#f2f0ff,line-height:1.2\n\tclassDef first fill-opacity:0\n\tclassDef last fill:#bfb6fc\n"
+}
