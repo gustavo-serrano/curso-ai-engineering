@@ -15,6 +15,7 @@ services:
     image: arizephoenix/phoenix:version-23.0.0
     environment:
       PHOENIX_WORKING_DIR: /data
+      PHOENIX_ENABLE_AUTH: "false"
       PHOENIX_ALLOW_EXTERNAL_RESOURCES: "false"
       PHOENIX_TELEMETRY_ENABLED: "false"
       PHOENIX_DISABLE_AGENT_ASSISTANT: "true"

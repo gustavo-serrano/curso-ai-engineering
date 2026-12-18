@@ -130,6 +130,7 @@ docker compose up --build
 Compose define Redis oficial con AOF, Phoenix, API y worker con volúmenes. Ollama
 corre en el host y el worker accede por `host.docker.internal:11434`; verificar
 que la configuración de red de Ollama permita ese acceso desde Docker.
+Phoenix está sin login en esta demo, con su puerto publicado sólo en localhost.
 Esta alternativa está incluida, pero **no fue ejecutada** en la máquina de la demo,
 que no tiene Docker. La evidencia corresponde al recorrido nativo anterior.
 
