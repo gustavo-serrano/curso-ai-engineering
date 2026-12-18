@@ -1,0 +1,153 @@
+{
+  "batch_id": "load-20261218T172342",
+  "concurrent_submissions": 5,
+  "submitted_at": "2026-12-18T17:23:42.778871+00:00",
+  "model_provider": "ollama",
+  "requests": [
+    {
+      "index": 0,
+      "job_id": "a668c9cc-672b-4b6f-b816-cbdd2ba13454",
+      "http_status": 202,
+      "enqueue_ms": 112.65999998431653,
+      "initial_status": "PENDING"
+    },
+    {
+      "index": 1,
+      "job_id": "d1ce3b6d-20f1-4954-bf1b-33926901076a",
+      "http_status": 202,
+      "enqueue_ms": 31.649600015953183,
+      "initial_status": "PENDING"
+    },
+    {
+      "index": 2,
+      "job_id": "4e3e4ae6-1c72-4663-b92d-2c428fe75441",
+      "http_status": 202,
+      "enqueue_ms": 36.449600011110306,
+      "initial_status": "PENDING"
+    },
+    {
+      "index": 3,
+      "job_id": "a821ce55-801c-4b1b-89bd-bf39ede7d90a",
+      "http_status": 202,
+      "enqueue_ms": 35.691099998075515,
+      "initial_status": "PENDING"
+    },
+    {
+      "index": 4,
+      "job_id": "639685ad-aad0-4565-9291-6bbf7abe5a46",
+      "http_status": 202,
+      "enqueue_ms": 33.92529999837279,
+      "initial_status": "PENDING"
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "a668c9cc-672b-4b6f-b816-cbdd2ba13454",
+      "question": "Investigá la diferencia entre búsqueda semántica e híbrida RRF. Usá el dataset de evaluación del módulo 4 para comparar hybrid contra semantic en Precision@5, Recall@5 y latencia. Recomendá si conviene adoptar el híbrido y explicá las limitaciones.",
+      "operation": "analyze",
+      "batch_id": "load-20261218T172342",
+      "status": "DONE",
+      "created_at": "2026-12-18T17:23:43.264806+00:00",
+      "started_at": "2026-12-18T17:24:08.915056+00:00",
+      "finished_at": "2026-12-18T17:24:58.069962+00:00",
+      "attempts": 1,
+      "answer": "La búsqueda semántica usa embeddings para recuperar documentos basándose en la similitud entre los mismos. Por otro lado, la búsqueda híbrida RRF combina los rankings de búsqueda semántica y léxica mediante RRF, fusionando las posiciones de ambos rankings sin sumar directamente los scores de escalas distintas. En el experimento, se usaron pesos 0,5 para ambos rankings y un constante de 60. La búsqueda híbrida busca mejorar la cobertura al combinar las ventajas de ambas técnicas. Sin embargo, el análisis del dataset de evaluación del módulo 4 muestra que la búsqueda híbrida no mejora las métricas medias en Precision@5 y Recall@5 en comparación con la búsqueda semántica. Además, la conclusión del análisis no puede afirmar que el híbrido mejore las métricas en general, sino que solo en este dataset. Las limitaciones incluyen el tamaño reducido del corpus de práctica y la falta de repeticiones estadísticas, así como la medición de latencia que excluye la inicialización y la generación del LLM. Por lo tanto, aunque la búsqueda híbrida tiene potencial teórico, no se evidencia una mejora empírica en este experimento.\n\n| Método | Precision@5 | Recall@5 | Latencia media (ms) |\n|---|---:|---:|---:|\n| semantic | 0.3200 | 0.8333 | 242.31 |\n| bm25 | 0.2800 | 0.7667 | 2.90 |\n| hybrid | 0.3200 | 0.8333 | 238.15 |\n\nLa calidad media empata en este dataset. Dado que la búsqueda híbrida no mejora las métricas medias en este dataset y no se puede generalizar a un conjunto más amplio de preguntas, no conviene adoptar el híbrido en este momento. Es preferible mantener la búsqueda semántica como método base, ya que no hay evidencia de mejora en este experimento. Sin embargo, es importante reconocer que la búsqueda híbrida tiene potencial teórico y podría ser una opción a considerar en futuros experimentos con un corpus más amplio.\n\nLimitaciones: Sólo cinco preguntas del corpus de práctica; no generalizar. Latencia de una ejecución sin repeticiones estadísticas. La medición excluye inicialización y generación del LLM.\n\nFuentes:\n- [tecnica-recuperacion](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/README.md)\n- [experimento-modulo4](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/results/evaluation.json)",
+      "error": null,
+      "interrupt": null,
+      "approval": null,
+      "trace_id": "26495675b3785123aca302c3b877b46d",
+      "report_path": null,
+      "token_usage": {
+        "input_tokens": 4772,
+        "output_tokens": 684
+      }
+    },
+    {
+      "job_id": "d1ce3b6d-20f1-4954-bf1b-33926901076a",
+      "question": "Investigá la diferencia entre búsqueda semántica e híbrida RRF. Usá el dataset de evaluación del módulo 4 para comparar hybrid contra semantic en Precision@5, Recall@5 y latencia. Recomendá si conviene adoptar el híbrido y explicá las limitaciones.",
+      "operation": "analyze",
+      "batch_id": "load-20261218T172342",
+      "status": "DONE",
+      "created_at": "2026-12-18T17:23:43.265810+00:00",
+      "started_at": "2026-12-18T17:24:58.085643+00:00",
+      "finished_at": "2026-12-18T17:25:19.055847+00:00",
+      "attempts": 1,
+      "answer": "La búsqueda semántica usa embeddings para recuperar documentos basándose en la similitud entre los mismos. Por otro lado, la búsqueda híbrida RRF combina los rankings de búsqueda semántica y léxica mediante RRF, fusionando las posiciones de ambos rankings sin sumar directamente los scores de escalas distintas. En el experimento, se usaron pesos 0,5 para ambos rankings y un constante de 60. La búsqueda híbrida busca mejorar la cobertura, pero no necesariamente mejora las métricas medias. El análisis recibido indica que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5, lo que sugiere que no hay una mejora empírica notoria. Sin embargo, el análisis también reconoce que hay un empate en términos de calidad en este dataset. Las limitaciones incluyen un corpus de práctica limitado a cinco preguntas, sin repeticiones estadísticas y sin considerar la latencia de inicialización y generación del LLM.\n\n| Método | Precision@5 | Recall@5 | Latencia media (ms) |\n|---|---:|---:|---:|\n| semantic | 0.3200 | 0.8333 | 242.31 |\n| bm25 | 0.2800 | 0.7667 | 2.90 |\n| hybrid | 0.3200 | 0.8333 | 238.15 |\n\nLa calidad media empata en este dataset. Dado que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5 y que hay un empate en términos de calidad en este dataset, no conviene adoptar el híbrido sin más pruebas. Es importante tener en cuenta las limitaciones del experimento, como el tamaño reducido del corpus de práctica y la falta de repeticiones estadísticas. Además, la latencia de una ejecución sin repeticiones estadísticas no debe ser tomada en cuenta.\n\nLimitaciones: Sólo cinco preguntas del corpus de práctica; no generalizar. Latencia de una ejecución sin repeticiones estadísticas. La medición excluye inicialización y generación del LLM.\n\nFuentes:\n- [tecnica-recuperacion](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/README.md)\n- [experimento-modulo4](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/results/evaluation.json)",
+      "error": null,
+      "interrupt": null,
+      "approval": null,
+      "trace_id": "7fcf7daa819f86c1c4d3ec325f5e0962",
+      "report_path": null,
+      "token_usage": {
+        "input_tokens": 4772,
+        "output_tokens": 634
+      }
+    },
+    {
+      "job_id": "4e3e4ae6-1c72-4663-b92d-2c428fe75441",
+      "question": "Investigá la diferencia entre búsqueda semántica e híbrida RRF. Usá el dataset de evaluación del módulo 4 para comparar hybrid contra semantic en Precision@5, Recall@5 y latencia. Recomendá si conviene adoptar el híbrido y explicá las limitaciones.",
+      "operation": "analyze",
+      "batch_id": "load-20261218T172342",
+      "status": "DONE",
+      "created_at": "2026-12-18T17:23:43.268806+00:00",
+      "started_at": "2026-12-18T17:25:19.073873+00:00",
+      "finished_at": "2026-12-18T17:25:39.821971+00:00",
+      "attempts": 1,
+      "answer": "La búsqueda semántica usa embeddings para recuperar documentos basándose en la similitud entre los mismos. Por otro lado, la búsqueda híbrida RRF combina los rankings de búsqueda semántica y léxica mediante RRF, fusionando las posiciones de ambos rankings sin sumar directamente los scores de escalas distintas. En el experimento, se usaron pesos 0,5 para ambos rankings y un constante de 60. La búsqueda híbrida busca mejorar la cobertura, pero no necesariamente mejora las métricas medias. El análisis recibido indica que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5, lo que sugiere que no hay una mejora empírica notoria. Sin embargo, el análisis también reconoce que hay un empate en términos de calidad en este dataset. Las limitaciones incluyen un corpus de práctica limitado a cinco preguntas, sin repeticiones estadísticas y sin considerar la latencia de inicialización y generación del LLM.\n\n| Método | Precision@5 | Recall@5 | Latencia media (ms) |\n|---|---:|---:|---:|\n| semantic | 0.3200 | 0.8333 | 242.31 |\n| bm25 | 0.2800 | 0.7667 | 2.90 |\n| hybrid | 0.3200 | 0.8333 | 238.15 |\n\nLa calidad media empata en este dataset. Dado que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5 y que hay un empate en términos de calidad en este dataset, no conviene adoptar el híbrido sin más pruebas. Es importante tener en cuenta las limitaciones del experimento, como el tamaño reducido del corpus de práctica y la falta de repeticiones estadísticas. Además, la latencia de una ejecución sin repeticiones estadísticas no debe ser tomada en cuenta.\n\nLimitaciones: Sólo cinco preguntas del corpus de práctica; no generalizar. Latencia de una ejecución sin repeticiones estadísticas. La medición excluye inicialización y generación del LLM.\n\nFuentes:\n- [tecnica-recuperacion](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/README.md)\n- [experimento-modulo4](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/results/evaluation.json)",
+      "error": null,
+      "interrupt": null,
+      "approval": null,
+      "trace_id": "d7ab74824edf39c8eb6e9ab85d6bccac",
+      "report_path": null,
+      "token_usage": {
+        "input_tokens": 4772,
+        "output_tokens": 634
+      }
+    },
+    {
+      "job_id": "a821ce55-801c-4b1b-89bd-bf39ede7d90a",
+      "question": "Investigá la diferencia entre búsqueda semántica e híbrida RRF. Usá el dataset de evaluación del módulo 4 para comparar hybrid contra semantic en Precision@5, Recall@5 y latencia. Recomendá si conviene adoptar el híbrido y explicá las limitaciones.",
+      "operation": "analyze",
+      "batch_id": "load-20261218T172342",
+      "status": "DONE",
+      "created_at": "2026-12-18T17:23:43.273321+00:00",
+      "started_at": "2026-12-18T17:25:39.838942+00:00",
+      "finished_at": "2026-12-18T17:26:00.689949+00:00",
+      "attempts": 1,
+      "answer": "La búsqueda semántica usa embeddings para recuperar documentos basándose en la similitud entre los mismos. Por otro lado, la búsqueda híbrida RRF combina los rankings de búsqueda semántica y léxica mediante RRF, fusionando las posiciones de ambos rankings sin sumar directamente los scores de escalas distintas. En el experimento, se usaron pesos 0,5 para ambos rankings y un constante de 60. La búsqueda híbrida busca mejorar la cobertura, pero no necesariamente mejora las métricas medias. El análisis recibido indica que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5, lo que sugiere que no hay una mejora empírica notoria. Sin embargo, el análisis también reconoce que hay un empate en términos de calidad en este dataset. Las limitaciones incluyen un corpus de práctica limitado a cinco preguntas, sin repeticiones estadísticas y sin considerar la latencia de inicialización y generación del LLM.\n\n| Método | Precision@5 | Recall@5 | Latencia media (ms) |\n|---|---:|---:|---:|\n| semantic | 0.3200 | 0.8333 | 242.31 |\n| bm25 | 0.2800 | 0.7667 | 2.90 |\n| hybrid | 0.3200 | 0.8333 | 238.15 |\n\nLa calidad media empata en este dataset. Dado que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5 y que hay un empate en términos de calidad en este dataset, no conviene adoptar el híbrido sin más pruebas. Es importante tener en cuenta las limitaciones del experimento, como el tamaño reducido del corpus de práctica y la falta de repeticiones estadísticas. Además, la latencia de una ejecución sin repeticiones estadísticas no debe ser tomada en cuenta.\n\nLimitaciones: Sólo cinco preguntas del corpus de práctica; no generalizar. Latencia de una ejecución sin repeticiones estadísticas. La medición excluye inicialización y generación del LLM.\n\nFuentes:\n- [tecnica-recuperacion](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/README.md)\n- [experimento-modulo4](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/results/evaluation.json)",
+      "error": null,
+      "interrupt": null,
+      "approval": null,
+      "trace_id": "e8e4d7691bda5d4c8ff64186d599de0a",
+      "report_path": null,
+      "token_usage": {
+        "input_tokens": 4772,
+        "output_tokens": 634
+      }
+    },
+    {
+      "job_id": "639685ad-aad0-4565-9291-6bbf7abe5a46",
+      "question": "Investigá la diferencia entre búsqueda semántica e híbrida RRF. Usá el dataset de evaluación del módulo 4 para comparar hybrid contra semantic en Precision@5, Recall@5 y latencia. Recomendá si conviene adoptar el híbrido y explicá las limitaciones.",
+      "operation": "analyze",
+      "batch_id": "load-20261218T172342",
+      "status": "DONE",
+      "created_at": "2026-12-18T17:23:43.276333+00:00",
+      "started_at": "2026-12-18T17:26:00.720017+00:00",
+      "finished_at": "2026-12-18T17:26:21.376255+00:00",
+      "attempts": 1,
+      "answer": "La búsqueda semántica usa embeddings para recuperar documentos basándose en la similitud entre los mismos. Por otro lado, la búsqueda híbrida RRF combina los rankings de búsqueda semántica y léxica mediante RRF, fusionando las posiciones de ambos rankings sin sumar directamente los scores de escalas distintas. En el experimento, se usaron pesos 0,5 para ambos rankings y un constante de 60. La búsqueda híbrida busca mejorar la cobertura, pero no necesariamente mejora las métricas medias. El análisis recibido indica que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5, lo que sugiere que no hay una mejora empírica notoria. Sin embargo, el análisis también reconoce que hay un empate en términos de calidad en este dataset. Las limitaciones incluyen un corpus de práctica limitado a cinco preguntas, sin repeticiones estadísticas y sin considerar la latencia de inicialización y generación del LLM.\n\n| Método | Precision@5 | Recall@5 | Latencia media (ms) |\n|---|---:|---:|---:|\n| semantic | 0.3200 | 0.8333 | 242.31 |\n| bm25 | 0.2800 | 0.7667 | 2.90 |\n| hybrid | 0.3200 | 0.8333 | 238.15 |\n\nLa calidad media empata en este dataset. Dado que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5 y que hay un empate en términos de calidad en este dataset, no conviene adoptar el híbrido sin más pruebas. Es importante tener en cuenta las limitaciones del experimento, como el tamaño reducido del corpus de práctica y la falta de repeticiones estadísticas. Además, la latencia de una ejecución sin repeticiones estadísticas no debe ser tomada en cuenta.\n\nLimitaciones: Sólo cinco preguntas del corpus de práctica; no generalizar. Latencia de una ejecución sin repeticiones estadísticas. La medición excluye inicialización y generación del LLM.\n\nFuentes:\n- [tecnica-recuperacion](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/README.md)\n- [experimento-modulo4](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/results/evaluation.json)",
+      "error": null,
+      "interrupt": null,
+      "approval": null,
+      "trace_id": "b751c4b811e65d4da493b2742b80017e",
+      "report_path": null,
+      "token_usage": {
+        "input_tokens": 4772,
+        "output_tokens": 634
+      }
+    }
+  ],
+  "enqueue_p95_ms": 97.41791998967527,
+  "completed_at": "2026-12-18T17:26:23.008184+00:00",
+  "all_done": true
+}

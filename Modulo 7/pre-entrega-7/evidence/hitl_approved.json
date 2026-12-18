@@ -1,0 +1,55 @@
+{
+  "created_at": "2026-12-18T17:30:24.161995+00:00",
+  "paused": {
+    "job_id": "e72e4c13-1ca4-4db4-834f-38441c78493f",
+    "question": "Investigá RRF y compará hybrid contra semantic con las métricas del módulo 4.",
+    "operation": "publish_report",
+    "batch_id": "hitl-demo",
+    "status": "WAITING_APPROVAL",
+    "created_at": "2026-12-18T17:29:55.997716+00:00",
+    "started_at": "2026-12-18T17:29:56.004962+00:00",
+    "finished_at": null,
+    "attempts": 1,
+    "answer": "El análisis recibido indica que el método híbrido (RRF) no muestra una mejora significativa en términos de precisión y recall en comparación con el método semántico (BM25). Ambos métodos obtuvieron resultados similares en el dataset de evaluación del módulo 4. La conclusión del análisis es que los métodos semántico y híbrido tienen un rendimiento equivalente en este dataset específico. La limitación principal es que el experimento solo incluyó cinco preguntas del corpus de práctica, lo que limita la generalización de los resultados. Además, la medición de latencia no incluye el tiempo de inicialización y generación del LLM, lo que podría afectar la comparación directa de los métodos. Por lo tanto, aunque el híbrido no mejora las métricas medias, no se puede afirmar que sea inferior al semántico en este dataset.\n\n| Método | Precision@5 | Recall@5 | Latencia media (ms) |\n|---|---:|---:|---:|\n| semantic | 0.3200 | 0.8333 | 242.31 |\n| bm25 | 0.2800 | 0.7667 | 2.90 |\n| hybrid | 0.3200 | 0.8333 | 238.15 |\n\nLa calidad media empata en este dataset. Dado que los métodos semántico y híbrido muestran resultados similares en este dataset, no conviene adoptar el híbrido como una estrategia general. Es preferible mantener el método semántico, ya que no hay evidencia de mejora empírica del híbrido en este caso específico. Sin embargo, si se desea explorar el híbrido, se debe hacer con precaución y limitar las generalizaciones a este dataset particular.\n\nLimitaciones: Sólo cinco preguntas del corpus de práctica; no generalizar. Latencia de una ejecución sin repeticiones estadísticas. La medición excluye inicialización y generación del LLM.\n\nFuentes:\n- [experimento-modulo4](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/results/evaluation.json)\n- [tecnica-recuperacion](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/README.md)",
+    "error": null,
+    "interrupt": {
+      "action": "publish_report",
+      "critical": true,
+      "reason": "Escribir un informe es un efecto secundario.",
+      "job_id": "e72e4c13-1ca4-4db4-834f-38441c78493f",
+      "preview": "El análisis recibido indica que el método híbrido (RRF) no muestra una mejora significativa en términos de precisión y recall en comparación con el método semántico (BM25). Ambos métodos obtuvieron resultados similares en el dataset de evaluación del módulo 4. La conclusión del análisis es que los métodos semántico y híbrido tienen un rendimiento equivalente en este dataset específico. La limitación principal es que el experimento solo incluyó cinco preguntas del corpus de práctica, lo que limit"
+    },
+    "approval": null,
+    "trace_id": "d2d370d1d22e8393074b1746d4f41519",
+    "report_path": null,
+    "token_usage": {
+      "input_tokens": 4516,
+      "output_tokens": 570
+    }
+  },
+  "result": {
+    "job_id": "e72e4c13-1ca4-4db4-834f-38441c78493f",
+    "question": "Investigá RRF y compará hybrid contra semantic con las métricas del módulo 4.",
+    "operation": "publish_report",
+    "batch_id": "hitl-demo",
+    "status": "DONE",
+    "created_at": "2026-12-18T17:29:55.997716+00:00",
+    "started_at": "2026-12-18T17:29:56.004962+00:00",
+    "finished_at": "2026-12-18T17:30:22.206541+00:00",
+    "attempts": 2,
+    "answer": "El análisis recibido indica que el método híbrido (RRF) no muestra una mejora significativa en términos de precisión y recall en comparación con el método semántico (BM25). Ambos métodos obtuvieron resultados similares en el dataset de evaluación del módulo 4. La conclusión del análisis es que los métodos semántico y híbrido tienen un rendimiento equivalente en este dataset específico. La limitación principal es que el experimento solo incluyó cinco preguntas del corpus de práctica, lo que limita la generalización de los resultados. Además, la medición de latencia no incluye el tiempo de inicialización y generación del LLM, lo que podría afectar la comparación directa de los métodos. Por lo tanto, aunque el híbrido no mejora las métricas medias, no se puede afirmar que sea inferior al semántico en este dataset.\n\n| Método | Precision@5 | Recall@5 | Latencia media (ms) |\n|---|---:|---:|---:|\n| semantic | 0.3200 | 0.8333 | 242.31 |\n| bm25 | 0.2800 | 0.7667 | 2.90 |\n| hybrid | 0.3200 | 0.8333 | 238.15 |\n\nLa calidad media empata en este dataset. Dado que los métodos semántico y híbrido muestran resultados similares en este dataset, no conviene adoptar el híbrido como una estrategia general. Es preferible mantener el método semántico, ya que no hay evidencia de mejora empírica del híbrido en este caso específico. Sin embargo, si se desea explorar el híbrido, se debe hacer con precaución y limitar las generalizaciones a este dataset particular.\n\nLimitaciones: Sólo cinco preguntas del corpus de práctica; no generalizar. Latencia de una ejecución sin repeticiones estadísticas. La medición excluye inicialización y generación del LLM.\n\nFuentes:\n- [experimento-modulo4](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/results/evaluation.json)\n- [tecnica-recuperacion](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/README.md)",
+    "error": null,
+    "interrupt": null,
+    "approval": {
+      "approved": true,
+      "approver": "demo-external-reviewer"
+    },
+    "trace_id": "38bfab8124d9e35b26867304888dd1a7",
+    "report_path": "e72e4c13-1ca4-4db4-834f-38441c78493f.md",
+    "token_usage": {
+      "input_tokens": 4516,
+      "output_tokens": 570
+    }
+  },
+  "approval_from": "external_demo_client"
+}

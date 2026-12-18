@@ -1,0 +1,59 @@
+services:
+  redis:
+    image: redis:8.2.6-alpine
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "always"]
+    volumes:
+      - redis-data:/data
+    ports:
+      - "127.0.0.1:6387:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+  phoenix:
+    image: arizephoenix/phoenix:version-23.0.0
+    environment:
+      PHOENIX_WORKING_DIR: /data
+      PHOENIX_ALLOW_EXTERNAL_RESOURCES: "false"
+      PHOENIX_TELEMETRY_ENABLED: "false"
+      PHOENIX_DISABLE_AGENT_ASSISTANT: "true"
+    volumes:
+      - phoenix-data:/data
+    ports:
+      - "127.0.0.1:6006:6006"
+  api:
+    build: .
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      redis:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8077:8077"
+  worker:
+    build: .
+    command: ["python", "-m", "app.worker"]
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      PHOENIX_ENDPOINT: http://phoenix:6006/v1/traces
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      PHOENIX_WORKING_DIR: /service/storage/phoenix-client
+      PHOENIX_ALLOW_EXTERNAL_RESOURCES: "false"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - worker-storage:/service/storage
+      - reports:/service/reports
+    depends_on:
+      redis:
+        condition: service_healthy
+      phoenix:
+        condition: service_started
+volumes:
+  redis-data:
+  phoenix-data:
+  worker-storage:
+  reports:

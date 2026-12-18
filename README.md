@@ -11,6 +11,7 @@ Ejercicios y proyectos del curso AI Engineering de Coderhouse. Python, LLMs y ar
 | 4 | [Recuperación híbrida con Pinecone y BM25](Modulo%204/pre-entrega-4/README.md) |
 | **5** | **[Agente de razonamiento cíclico con memoria persistente](Modulo%205/pre-entrega-5/README.md)** |
 | **6** | **[Orquestador multi-agente de investigación y análisis](Modulo%206/pre-entrega-6/README.md)** |
+| **7** | **[API asíncrona, Redis, observabilidad y aprobación humana](Modulo%207/pre-entrega-7/README.md)** |
 
 El módulo 5 incluye un StateGraph asíncrono, herramientas propias, memoria SQLite por `thread_id`,
 22 pruebas locales aprobadas y trazas de ejecución simuladas identificadas como tales.
@@ -21,3 +22,8 @@ El módulo 6 utiliza un Supervisor y dos especialistas con LangGraph. Incluye 26
 una [traza real con Ollama](Modulo%206/pre-entrega-6/examples/demo_ollama_real.json) y un
 [notebook de demostración ejecutado](Modulo%206/pre-entrega-6/demo.ipynb). Funciona con el modelo
 local `qwen2.5:3b`, sin necesitar una API key paga.
+
+El módulo 7 expone ese orquestador mediante FastAPI y un worker con Redis Streams.
+Incluye checkpoints Redis, aprobación humana antes de publicar informes, siete pruebas
+y una corrida real de cinco solicitudes concurrentes con trazas y capturas de Phoenix:
+p95 de ejecución de 43,18 s y costo de API de USD 0 con Ollama local.

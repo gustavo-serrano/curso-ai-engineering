@@ -1,0 +1,1712 @@
+[
+  {
+    "id": "U3Bhbjo4MA==",
+    "name": "task.execute",
+    "context": {
+      "trace_id": "b751c4b811e65d4da493b2742b80017e",
+      "span_id": "a38997767662f47a"
+    },
+    "span_kind": "CHAIN",
+    "parent_id": null,
+    "start_time": "2026-12-18T17:26:00.767240+00:00",
+    "end_time": "2026-12-18T17:26:21.379257+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "metadata.job_id": "639685ad-aad0-4565-9291-6bbf7abe5a46",
+      "metadata.batch_id": "load-20261218T172342",
+      "metadata.operation": "analyze",
+      "output.value": "La búsqueda semántica usa embeddings para recuperar documentos basándose en la similitud entre los mismos. Por otro lado, la búsqueda híbrida RRF combina los rankings de búsqueda semántica y léxica mediante RRF, fusionando las posiciones de ambos rankings sin sumar directamente los scores de escalas distintas. En el experimento, se usaron pesos 0,5 para ambos rankings y un constante de 60. La búsqueda híbrida busca mejorar la cobertura, pero no necesariamente mejora las métricas medias. El análisis recibido indica que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5, lo que sugiere que no hay una mejora empírica notoria. Sin embargo, el análisis también reconoce que hay un empate en términos de calidad en este dataset. Las limitaciones incluyen un corpus de práctica limitado a cinco preguntas, sin repeticiones estadísticas y sin considerar la latencia de inicialización y generación del LLM.\n\n| Método | Precision@5 | Recall@5 | Latencia media (ms) |\n|---|---:|---:|---:|\n| semantic | 0.3200 | 0.8333 | 242.31 |\n| bm25 | 0.2800 | 0.7667 | 2.90 |\n| hybrid | 0.3200 | 0.8333 | 238.15 |\n\nLa calidad media empata en este dataset. Dado que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5 y que hay un empate en términos de calidad en este dataset, no conviene adoptar el híbrido sin más pruebas. Es importante tener en cuenta las limitaciones del experimento, como el tamaño reducido del corpus de práctica y la falta de repeticiones estadísticas. Además, la latencia de una ejecución sin repeticiones estadísticas no debe ser tomada en cuenta.\n\nLimitaciones: Sólo cinco preguntas del corpus de práctica; no generalizar. Latencia de una ejecución sin repeticiones estadísticas. La medición excluye inicialización y generación del LLM.\n\nFuentes:\n- [tecnica-recuperacion](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/README.md)\n- [experimento-modulo4](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/results/evaluation.json)",
+      "session.id": "639685ad-aad0-4565-9291-6bbf7abe5a46",
+      "input.value": "{\"question\": \"Investig\\u00e1 la diferencia entre b\\u00fasqueda sem\\u00e1ntica e h\\u00edbrida RRF. Us\\u00e1 el dataset de evaluaci\\u00f3n del m\\u00f3dulo 4 para comparar hybrid contra semantic en Precision@5, Recall@5 y latencia. Recomend\\u00e1 si conviene adoptar el h\\u00edbrido y explic\\u00e1 las limitaciones.\", \"operation\": \"analyze\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo3OQ==",
+    "name": "agent.publish",
+    "context": {
+      "trace_id": "b751c4b811e65d4da493b2742b80017e",
+      "span_id": "f6e1ade50edd8582"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "a38997767662f47a",
+    "start_time": "2026-12-18T17:26:21.368317+00:00",
+    "end_time": "2026-12-18T17:26:21.368317+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "publish completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo3OA==",
+    "name": "agent.human_approval",
+    "context": {
+      "trace_id": "b751c4b811e65d4da493b2742b80017e",
+      "span_id": "202ea912366cf108"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "a38997767662f47a",
+    "start_time": "2026-12-18T17:26:21.366175+00:00",
+    "end_time": "2026-12-18T17:26:21.366175+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "human_approval completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo3Nw==",
+    "name": "agent.synthesize",
+    "context": {
+      "trace_id": "b751c4b811e65d4da493b2742b80017e",
+      "span_id": "16a8b2b2fa32bbf1"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "a38997767662f47a",
+    "start_time": "2026-12-18T17:26:13.843360+00:00",
+    "end_time": "2026-12-18T17:26:21.364326+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "synthesize completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo3Ng==",
+    "name": "llm.synthesis",
+    "context": {
+      "trace_id": "b751c4b811e65d4da493b2742b80017e",
+      "span_id": "7628b860a1d15093"
+    },
+    "span_kind": "LLM",
+    "parent_id": "16a8b2b2fa32bbf1",
+    "start_time": "2026-12-18T17:26:13.843891+00:00",
+    "end_time": "2026-12-18T17:26:21.364326+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 1327,
+      "llm.token_count.completion": 386,
+      "llm.token_count.total": 1713,
+      "output.value": "{\"explanation\":\"La búsqueda semántica usa embeddings para recuperar documentos basándose en la similitud entre los mismos. Por otro lado, la búsqueda híbrida RRF combina los rankings de búsqueda semántica y léxica mediante RRF, fusionando las posiciones de ambos rankings sin sumar directamente los scores de escalas distintas. En el experimento, se usaron pesos 0,5 para ambos rankings y un constante de 60. La búsqueda híbrida busca mejorar la cobertura, pero no necesariamente mejora las métricas medias. El análisis recibido indica que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5, lo que sugiere que no hay una mejora empírica notoria. Sin embargo, el análisis también reconoce que hay un empate en términos de calidad en este dataset. Las limitaciones incluyen un corpus de práctica limitado a cinco preguntas, sin repeticiones estadísticas y sin considerar la latencia de inicialización y generación del LLM.\",\"recommendation\":\"Dado que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5 y que hay un empate en términos de calidad en este dataset, no conviene adoptar el híbrido sin más pruebas. Es importante tener en cuenta las limitaciones del experimento, como el tamaño reducido del corpus de práctica y la falta de repeticiones estadísticas. Además, la latencia de una ejecución sin repeticiones estadísticas no debe ser tomada en cuenta.\",\"citations\":[\"experimento-modulo4\",\"tecnica-recuperacion\"]}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"synthesis\", \"schema\": \"Synthesis\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo3NQ==",
+    "name": "agent.validation",
+    "context": {
+      "trace_id": "b751c4b811e65d4da493b2742b80017e",
+      "span_id": "066f16f400c9bcb7"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "a38997767662f47a",
+    "start_time": "2026-12-18T17:26:13.841250+00:00",
+    "end_time": "2026-12-18T17:26:13.841250+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "validation completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo3NA==",
+    "name": "agent.supervisor",
+    "context": {
+      "trace_id": "b751c4b811e65d4da493b2742b80017e",
+      "span_id": "a872f8c01bdbcbef"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "a38997767662f47a",
+    "start_time": "2026-12-18T17:26:08.659734+00:00",
+    "end_time": "2026-12-18T17:26:13.839131+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "supervisor completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo3Mw==",
+    "name": "llm.supervisor",
+    "context": {
+      "trace_id": "b751c4b811e65d4da493b2742b80017e",
+      "span_id": "2b7972c9562947cf"
+    },
+    "span_kind": "LLM",
+    "parent_id": "a872f8c01bdbcbef",
+    "start_time": "2026-12-18T17:26:08.660727+00:00",
+    "end_time": "2026-12-18T17:26:13.839131+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 1234,
+      "llm.token_count.completion": 52,
+      "llm.token_count.total": 1286,
+      "output.value": "{\"next_agent\":\"synthesize\",\"instruction\":\"Redactar explicación y recomendación final basada en los resultados de análisis.\",\"reason\":\"Los análisis ya están completos y no hay chequeos pendientes.\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"supervisor\", \"schema\": \"Decision\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo3Mg==",
+    "name": "agent.analyst",
+    "context": {
+      "trace_id": "b751c4b811e65d4da493b2742b80017e",
+      "span_id": "247553ede921324b"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "a38997767662f47a",
+    "start_time": "2026-12-18T17:26:08.144872+00:00",
+    "end_time": "2026-12-18T17:26:08.656728+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "analyst completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo3MQ==",
+    "name": "llm.analyst",
+    "context": {
+      "trace_id": "b751c4b811e65d4da493b2742b80017e",
+      "span_id": "d5aeef19b1445342"
+    },
+    "span_kind": "LLM",
+    "parent_id": "247553ede921324b",
+    "start_time": "2026-12-18T17:26:08.145404+00:00",
+    "end_time": "2026-12-18T17:26:08.650071+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 451,
+      "llm.token_count.completion": 25,
+      "llm.token_count.total": 476,
+      "output.value": "{\"dataset_id\":\"modulo4-evaluacion\",\"candidate\":\"hybrid\",\"baseline\":\"semantic\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"analyst\", \"schema\": \"AnalysisPlan\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo3MA==",
+    "name": "agent.supervisor",
+    "context": {
+      "trace_id": "b751c4b811e65d4da493b2742b80017e",
+      "span_id": "fe7835dfb7c3ded4"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "a38997767662f47a",
+    "start_time": "2026-12-18T17:26:04.483973+00:00",
+    "end_time": "2026-12-18T17:26:08.143272+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "supervisor completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo2OQ==",
+    "name": "llm.supervisor",
+    "context": {
+      "trace_id": "b751c4b811e65d4da493b2742b80017e",
+      "span_id": "7c3d4cb286a3d35b"
+    },
+    "span_kind": "LLM",
+    "parent_id": "fe7835dfb7c3ded4",
+    "start_time": "2026-12-18T17:26:04.483973+00:00",
+    "end_time": "2026-12-18T17:26:08.142729+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 843,
+      "llm.token_count.completion": 74,
+      "llm.token_count.total": 917,
+      "output.value": "{\"next_agent\":\"analyst\",\"instruction\":\"Calcular métricas de Precision@5, Recall@5 y latencia para el dataset de evaluación del módulo 4.\",\"reason\":\"Las fuentes técnicas están listas, pero faltan cálculos sobre el dataset de evaluación.\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"supervisor\", \"schema\": \"Decision\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo2OA==",
+    "name": "agent.researcher",
+    "context": {
+      "trace_id": "b751c4b811e65d4da493b2742b80017e",
+      "span_id": "3977d883c923b72d"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "a38997767662f47a",
+    "start_time": "2026-12-18T17:26:03.933384+00:00",
+    "end_time": "2026-12-18T17:26:04.481964+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "researcher completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo2Nw==",
+    "name": "llm.researcher",
+    "context": {
+      "trace_id": "b751c4b811e65d4da493b2742b80017e",
+      "span_id": "01ba7d1921db82a2"
+    },
+    "span_kind": "LLM",
+    "parent_id": "3977d883c923b72d",
+    "start_time": "2026-12-18T17:26:03.933384+00:00",
+    "end_time": "2026-12-18T17:26:04.475868+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 187,
+      "llm.token_count.completion": 27,
+      "llm.token_count.total": 214,
+      "output.value": "{\"query\":\"diferencia búsqueda semántica híbrida RRF dataset evaluación módulo 4\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"researcher\", \"schema\": \"ResearchPlan\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo2Ng==",
+    "name": "agent.supervisor",
+    "context": {
+      "trace_id": "b751c4b811e65d4da493b2742b80017e",
+      "span_id": "1003f45ee4aac419"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "a38997767662f47a",
+    "start_time": "2026-12-18T17:26:00.771745+00:00",
+    "end_time": "2026-12-18T17:26:03.931233+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "supervisor completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo2NQ==",
+    "name": "llm.supervisor",
+    "context": {
+      "trace_id": "b751c4b811e65d4da493b2742b80017e",
+      "span_id": "32a95ecec75858ae"
+    },
+    "span_kind": "LLM",
+    "parent_id": "1003f45ee4aac419",
+    "start_time": "2026-12-18T17:26:00.772764+00:00",
+    "end_time": "2026-12-18T17:26:03.931233+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 730,
+      "llm.token_count.completion": 70,
+      "llm.token_count.total": 800,
+      "output.value": "{\"next_agent\":\"researcher\",\"instruction\":\"Realizar una investigación sobre la diferencia entre búsqueda semántica e híbrida RRF usando el dataset de evaluación del módulo 4.\",\"reason\":\"Faltan fuentes para trabajar en la comparación de métricas.\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"supervisor\", \"schema\": \"Decision\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo2NA==",
+    "name": "task.execute",
+    "context": {
+      "trace_id": "e8e4d7691bda5d4c8ff64186d599de0a",
+      "span_id": "acffa7b8e4e2b350"
+    },
+    "span_kind": "CHAIN",
+    "parent_id": null,
+    "start_time": "2026-12-18T17:25:39.882518+00:00",
+    "end_time": "2026-12-18T17:26:00.691950+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "metadata.job_id": "a821ce55-801c-4b1b-89bd-bf39ede7d90a",
+      "metadata.batch_id": "load-20261218T172342",
+      "metadata.operation": "analyze",
+      "output.value": "La búsqueda semántica usa embeddings para recuperar documentos basándose en la similitud entre los mismos. Por otro lado, la búsqueda híbrida RRF combina los rankings de búsqueda semántica y léxica mediante RRF, fusionando las posiciones de ambos rankings sin sumar directamente los scores de escalas distintas. En el experimento, se usaron pesos 0,5 para ambos rankings y un constante de 60. La búsqueda híbrida busca mejorar la cobertura, pero no necesariamente mejora las métricas medias. El análisis recibido indica que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5, lo que sugiere que no hay una mejora empírica notoria. Sin embargo, el análisis también reconoce que hay un empate en términos de calidad en este dataset. Las limitaciones incluyen un corpus de práctica limitado a cinco preguntas, sin repeticiones estadísticas y sin considerar la latencia de inicialización y generación del LLM.\n\n| Método | Precision@5 | Recall@5 | Latencia media (ms) |\n|---|---:|---:|---:|\n| semantic | 0.3200 | 0.8333 | 242.31 |\n| bm25 | 0.2800 | 0.7667 | 2.90 |\n| hybrid | 0.3200 | 0.8333 | 238.15 |\n\nLa calidad media empata en este dataset. Dado que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5 y que hay un empate en términos de calidad en este dataset, no conviene adoptar el híbrido sin más pruebas. Es importante tener en cuenta las limitaciones del experimento, como el tamaño reducido del corpus de práctica y la falta de repeticiones estadísticas. Además, la latencia de una ejecución sin repeticiones estadísticas no debe ser tomada en cuenta.\n\nLimitaciones: Sólo cinco preguntas del corpus de práctica; no generalizar. Latencia de una ejecución sin repeticiones estadísticas. La medición excluye inicialización y generación del LLM.\n\nFuentes:\n- [tecnica-recuperacion](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/README.md)\n- [experimento-modulo4](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/results/evaluation.json)",
+      "session.id": "a821ce55-801c-4b1b-89bd-bf39ede7d90a",
+      "input.value": "{\"question\": \"Investig\\u00e1 la diferencia entre b\\u00fasqueda sem\\u00e1ntica e h\\u00edbrida RRF. Us\\u00e1 el dataset de evaluaci\\u00f3n del m\\u00f3dulo 4 para comparar hybrid contra semantic en Precision@5, Recall@5 y latencia. Recomend\\u00e1 si conviene adoptar el h\\u00edbrido y explic\\u00e1 las limitaciones.\", \"operation\": \"analyze\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo2Mw==",
+    "name": "agent.publish",
+    "context": {
+      "trace_id": "e8e4d7691bda5d4c8ff64186d599de0a",
+      "span_id": "9b1496a534b9f64a"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "acffa7b8e4e2b350",
+    "start_time": "2026-12-18T17:26:00.681196+00:00",
+    "end_time": "2026-12-18T17:26:00.681196+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "publish completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo2Mg==",
+    "name": "agent.human_approval",
+    "context": {
+      "trace_id": "e8e4d7691bda5d4c8ff64186d599de0a",
+      "span_id": "bcafbbff91a7989c"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "acffa7b8e4e2b350",
+    "start_time": "2026-12-18T17:26:00.679557+00:00",
+    "end_time": "2026-12-18T17:26:00.679557+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "human_approval completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo2MQ==",
+    "name": "agent.synthesize",
+    "context": {
+      "trace_id": "e8e4d7691bda5d4c8ff64186d599de0a",
+      "span_id": "24938923a01d6852"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "acffa7b8e4e2b350",
+    "start_time": "2026-12-18T17:25:53.260481+00:00",
+    "end_time": "2026-12-18T17:26:00.677955+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "synthesize completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo2MA==",
+    "name": "llm.synthesis",
+    "context": {
+      "trace_id": "e8e4d7691bda5d4c8ff64186d599de0a",
+      "span_id": "29d8b8721d7ba5d1"
+    },
+    "span_kind": "LLM",
+    "parent_id": "24938923a01d6852",
+    "start_time": "2026-12-18T17:25:53.261990+00:00",
+    "end_time": "2026-12-18T17:26:00.677955+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 1327,
+      "llm.token_count.completion": 386,
+      "llm.token_count.total": 1713,
+      "output.value": "{\"explanation\":\"La búsqueda semántica usa embeddings para recuperar documentos basándose en la similitud entre los mismos. Por otro lado, la búsqueda híbrida RRF combina los rankings de búsqueda semántica y léxica mediante RRF, fusionando las posiciones de ambos rankings sin sumar directamente los scores de escalas distintas. En el experimento, se usaron pesos 0,5 para ambos rankings y un constante de 60. La búsqueda híbrida busca mejorar la cobertura, pero no necesariamente mejora las métricas medias. El análisis recibido indica que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5, lo que sugiere que no hay una mejora empírica notoria. Sin embargo, el análisis también reconoce que hay un empate en términos de calidad en este dataset. Las limitaciones incluyen un corpus de práctica limitado a cinco preguntas, sin repeticiones estadísticas y sin considerar la latencia de inicialización y generación del LLM.\",\"recommendation\":\"Dado que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5 y que hay un empate en términos de calidad en este dataset, no conviene adoptar el híbrido sin más pruebas. Es importante tener en cuenta las limitaciones del experimento, como el tamaño reducido del corpus de práctica y la falta de repeticiones estadísticas. Además, la latencia de una ejecución sin repeticiones estadísticas no debe ser tomada en cuenta.\",\"citations\":[\"experimento-modulo4\",\"tecnica-recuperacion\"]}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"synthesis\", \"schema\": \"Synthesis\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo1OQ==",
+    "name": "agent.validation",
+    "context": {
+      "trace_id": "e8e4d7691bda5d4c8ff64186d599de0a",
+      "span_id": "6bd469f69d74820d"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "acffa7b8e4e2b350",
+    "start_time": "2026-12-18T17:25:53.257348+00:00",
+    "end_time": "2026-12-18T17:25:53.257348+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "validation completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo1OA==",
+    "name": "agent.supervisor",
+    "context": {
+      "trace_id": "e8e4d7691bda5d4c8ff64186d599de0a",
+      "span_id": "5d798ed921e5865d"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "acffa7b8e4e2b350",
+    "start_time": "2026-12-18T17:25:47.818158+00:00",
+    "end_time": "2026-12-18T17:25:53.254265+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "supervisor completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo1Nw==",
+    "name": "llm.supervisor",
+    "context": {
+      "trace_id": "e8e4d7691bda5d4c8ff64186d599de0a",
+      "span_id": "9680a8f75a25ac80"
+    },
+    "span_kind": "LLM",
+    "parent_id": "5d798ed921e5865d",
+    "start_time": "2026-12-18T17:25:47.819172+00:00",
+    "end_time": "2026-12-18T17:25:53.254265+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 1234,
+      "llm.token_count.completion": 52,
+      "llm.token_count.total": 1286,
+      "output.value": "{\"next_agent\":\"synthesize\",\"instruction\":\"Redactar explicación y recomendación final basada en los resultados de análisis.\",\"reason\":\"Los análisis ya están completos y no hay chequeos pendientes.\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"supervisor\", \"schema\": \"Decision\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo1Ng==",
+    "name": "agent.analyst",
+    "context": {
+      "trace_id": "e8e4d7691bda5d4c8ff64186d599de0a",
+      "span_id": "0d09d69d78441685"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "acffa7b8e4e2b350",
+    "start_time": "2026-12-18T17:25:47.312717+00:00",
+    "end_time": "2026-12-18T17:25:47.816154+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "analyst completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo1NQ==",
+    "name": "llm.analyst",
+    "context": {
+      "trace_id": "e8e4d7691bda5d4c8ff64186d599de0a",
+      "span_id": "b8d9b7db8afed208"
+    },
+    "span_kind": "LLM",
+    "parent_id": "0d09d69d78441685",
+    "start_time": "2026-12-18T17:25:47.313258+00:00",
+    "end_time": "2026-12-18T17:25:47.811414+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 451,
+      "llm.token_count.completion": 25,
+      "llm.token_count.total": 476,
+      "output.value": "{\"dataset_id\":\"modulo4-evaluacion\",\"candidate\":\"hybrid\",\"baseline\":\"semantic\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"analyst\", \"schema\": \"AnalysisPlan\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo1NA==",
+    "name": "agent.supervisor",
+    "context": {
+      "trace_id": "e8e4d7691bda5d4c8ff64186d599de0a",
+      "span_id": "5a784c7e933da602"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "acffa7b8e4e2b350",
+    "start_time": "2026-12-18T17:25:43.665810+00:00",
+    "end_time": "2026-12-18T17:25:47.310626+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "supervisor completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo1Mw==",
+    "name": "llm.supervisor",
+    "context": {
+      "trace_id": "e8e4d7691bda5d4c8ff64186d599de0a",
+      "span_id": "e5b6d2ce7cac35a8"
+    },
+    "span_kind": "LLM",
+    "parent_id": "5a784c7e933da602",
+    "start_time": "2026-12-18T17:25:43.666812+00:00",
+    "end_time": "2026-12-18T17:25:47.310626+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 843,
+      "llm.token_count.completion": 74,
+      "llm.token_count.total": 917,
+      "output.value": "{\"next_agent\":\"analyst\",\"instruction\":\"Calcular métricas de Precision@5, Recall@5 y latencia para el dataset de evaluación del módulo 4.\",\"reason\":\"Las fuentes técnicas están listas, pero faltan cálculos sobre el dataset de evaluación.\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"supervisor\", \"schema\": \"Decision\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo1Mg==",
+    "name": "agent.researcher",
+    "context": {
+      "trace_id": "e8e4d7691bda5d4c8ff64186d599de0a",
+      "span_id": "a076ad1e1af38435"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "acffa7b8e4e2b350",
+    "start_time": "2026-12-18T17:25:43.130892+00:00",
+    "end_time": "2026-12-18T17:25:43.663809+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "researcher completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo1MQ==",
+    "name": "llm.researcher",
+    "context": {
+      "trace_id": "e8e4d7691bda5d4c8ff64186d599de0a",
+      "span_id": "a46e8360c6ca3646"
+    },
+    "span_kind": "LLM",
+    "parent_id": "a076ad1e1af38435",
+    "start_time": "2026-12-18T17:25:43.130892+00:00",
+    "end_time": "2026-12-18T17:25:43.655134+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 187,
+      "llm.token_count.completion": 27,
+      "llm.token_count.total": 214,
+      "output.value": "{\"query\":\"diferencia búsqueda semántica híbrida RRF dataset evaluación módulo 4\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"researcher\", \"schema\": \"ResearchPlan\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo1MA==",
+    "name": "agent.supervisor",
+    "context": {
+      "trace_id": "e8e4d7691bda5d4c8ff64186d599de0a",
+      "span_id": "c94b3926ed416ca4"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "acffa7b8e4e2b350",
+    "start_time": "2026-12-18T17:25:39.887652+00:00",
+    "end_time": "2026-12-18T17:25:43.128733+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "supervisor completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo0OQ==",
+    "name": "llm.supervisor",
+    "context": {
+      "trace_id": "e8e4d7691bda5d4c8ff64186d599de0a",
+      "span_id": "5077216d974eafd5"
+    },
+    "span_kind": "LLM",
+    "parent_id": "c94b3926ed416ca4",
+    "start_time": "2026-12-18T17:25:39.889653+00:00",
+    "end_time": "2026-12-18T17:25:43.128733+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 730,
+      "llm.token_count.completion": 70,
+      "llm.token_count.total": 800,
+      "output.value": "{\"next_agent\":\"researcher\",\"instruction\":\"Realizar una investigación sobre la diferencia entre búsqueda semántica e híbrida RRF usando el dataset de evaluación del módulo 4.\",\"reason\":\"Faltan fuentes para trabajar en la comparación de métricas.\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"supervisor\", \"schema\": \"Decision\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo0OA==",
+    "name": "task.execute",
+    "context": {
+      "trace_id": "d7ab74824edf39c8eb6e9ab85d6bccac",
+      "span_id": "04c1694fcede9716"
+    },
+    "span_kind": "CHAIN",
+    "parent_id": null,
+    "start_time": "2026-12-18T17:25:19.114422+00:00",
+    "end_time": "2026-12-18T17:25:39.824417+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "metadata.job_id": "4e3e4ae6-1c72-4663-b92d-2c428fe75441",
+      "metadata.batch_id": "load-20261218T172342",
+      "metadata.operation": "analyze",
+      "output.value": "La búsqueda semántica usa embeddings para recuperar documentos basándose en la similitud entre los mismos. Por otro lado, la búsqueda híbrida RRF combina los rankings de búsqueda semántica y léxica mediante RRF, fusionando las posiciones de ambos rankings sin sumar directamente los scores de escalas distintas. En el experimento, se usaron pesos 0,5 para ambos rankings y un constante de 60. La búsqueda híbrida busca mejorar la cobertura, pero no necesariamente mejora las métricas medias. El análisis recibido indica que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5, lo que sugiere que no hay una mejora empírica notoria. Sin embargo, el análisis también reconoce que hay un empate en términos de calidad en este dataset. Las limitaciones incluyen un corpus de práctica limitado a cinco preguntas, sin repeticiones estadísticas y sin considerar la latencia de inicialización y generación del LLM.\n\n| Método | Precision@5 | Recall@5 | Latencia media (ms) |\n|---|---:|---:|---:|\n| semantic | 0.3200 | 0.8333 | 242.31 |\n| bm25 | 0.2800 | 0.7667 | 2.90 |\n| hybrid | 0.3200 | 0.8333 | 238.15 |\n\nLa calidad media empata en este dataset. Dado que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5 y que hay un empate en términos de calidad en este dataset, no conviene adoptar el híbrido sin más pruebas. Es importante tener en cuenta las limitaciones del experimento, como el tamaño reducido del corpus de práctica y la falta de repeticiones estadísticas. Además, la latencia de una ejecución sin repeticiones estadísticas no debe ser tomada en cuenta.\n\nLimitaciones: Sólo cinco preguntas del corpus de práctica; no generalizar. Latencia de una ejecución sin repeticiones estadísticas. La medición excluye inicialización y generación del LLM.\n\nFuentes:\n- [tecnica-recuperacion](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/README.md)\n- [experimento-modulo4](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/results/evaluation.json)",
+      "session.id": "4e3e4ae6-1c72-4663-b92d-2c428fe75441",
+      "input.value": "{\"question\": \"Investig\\u00e1 la diferencia entre b\\u00fasqueda sem\\u00e1ntica e h\\u00edbrida RRF. Us\\u00e1 el dataset de evaluaci\\u00f3n del m\\u00f3dulo 4 para comparar hybrid contra semantic en Precision@5, Recall@5 y latencia. Recomend\\u00e1 si conviene adoptar el h\\u00edbrido y explic\\u00e1 las limitaciones.\", \"operation\": \"analyze\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo0Nw==",
+    "name": "agent.publish",
+    "context": {
+      "trace_id": "d7ab74824edf39c8eb6e9ab85d6bccac",
+      "span_id": "c3db719d676f3d12"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "04c1694fcede9716",
+    "start_time": "2026-12-18T17:25:39.812698+00:00",
+    "end_time": "2026-12-18T17:25:39.812698+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "publish completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo0Ng==",
+    "name": "agent.human_approval",
+    "context": {
+      "trace_id": "d7ab74824edf39c8eb6e9ab85d6bccac",
+      "span_id": "a66bfed3161bf29d"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "04c1694fcede9716",
+    "start_time": "2026-12-18T17:25:39.810648+00:00",
+    "end_time": "2026-12-18T17:25:39.810648+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "human_approval completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo0NQ==",
+    "name": "agent.synthesize",
+    "context": {
+      "trace_id": "d7ab74824edf39c8eb6e9ab85d6bccac",
+      "span_id": "5d8d08273f7ae387"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "04c1694fcede9716",
+    "start_time": "2026-12-18T17:25:32.254799+00:00",
+    "end_time": "2026-12-18T17:25:39.806818+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "synthesize completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo0NA==",
+    "name": "llm.synthesis",
+    "context": {
+      "trace_id": "d7ab74824edf39c8eb6e9ab85d6bccac",
+      "span_id": "690cd0b7370e96db"
+    },
+    "span_kind": "LLM",
+    "parent_id": "5d8d08273f7ae387",
+    "start_time": "2026-12-18T17:25:32.255399+00:00",
+    "end_time": "2026-12-18T17:25:39.806818+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 1327,
+      "llm.token_count.completion": 386,
+      "llm.token_count.total": 1713,
+      "output.value": "{\"explanation\":\"La búsqueda semántica usa embeddings para recuperar documentos basándose en la similitud entre los mismos. Por otro lado, la búsqueda híbrida RRF combina los rankings de búsqueda semántica y léxica mediante RRF, fusionando las posiciones de ambos rankings sin sumar directamente los scores de escalas distintas. En el experimento, se usaron pesos 0,5 para ambos rankings y un constante de 60. La búsqueda híbrida busca mejorar la cobertura, pero no necesariamente mejora las métricas medias. El análisis recibido indica que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5, lo que sugiere que no hay una mejora empírica notoria. Sin embargo, el análisis también reconoce que hay un empate en términos de calidad en este dataset. Las limitaciones incluyen un corpus de práctica limitado a cinco preguntas, sin repeticiones estadísticas y sin considerar la latencia de inicialización y generación del LLM.\",\"recommendation\":\"Dado que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5 y que hay un empate en términos de calidad en este dataset, no conviene adoptar el híbrido sin más pruebas. Es importante tener en cuenta las limitaciones del experimento, como el tamaño reducido del corpus de práctica y la falta de repeticiones estadísticas. Además, la latencia de una ejecución sin repeticiones estadísticas no debe ser tomada en cuenta.\",\"citations\":[\"experimento-modulo4\",\"tecnica-recuperacion\"]}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"synthesis\", \"schema\": \"Synthesis\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo0Mw==",
+    "name": "agent.validation",
+    "context": {
+      "trace_id": "d7ab74824edf39c8eb6e9ab85d6bccac",
+      "span_id": "001bcc1b5bf155c7"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "04c1694fcede9716",
+    "start_time": "2026-12-18T17:25:32.252659+00:00",
+    "end_time": "2026-12-18T17:25:32.252659+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "validation completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo0Mg==",
+    "name": "agent.supervisor",
+    "context": {
+      "trace_id": "d7ab74824edf39c8eb6e9ab85d6bccac",
+      "span_id": "af8d2aa9a709874e"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "04c1694fcede9716",
+    "start_time": "2026-12-18T17:25:26.863988+00:00",
+    "end_time": "2026-12-18T17:25:32.250617+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "supervisor completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo0MQ==",
+    "name": "llm.supervisor",
+    "context": {
+      "trace_id": "d7ab74824edf39c8eb6e9ab85d6bccac",
+      "span_id": "89a2ebc0e2a26285"
+    },
+    "span_kind": "LLM",
+    "parent_id": "af8d2aa9a709874e",
+    "start_time": "2026-12-18T17:25:26.863988+00:00",
+    "end_time": "2026-12-18T17:25:32.250617+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 1234,
+      "llm.token_count.completion": 52,
+      "llm.token_count.total": 1286,
+      "output.value": "{\"next_agent\":\"synthesize\",\"instruction\":\"Redactar explicación y recomendación final basada en los resultados de análisis.\",\"reason\":\"Los análisis ya están completos y no hay chequeos pendientes.\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"supervisor\", \"schema\": \"Decision\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo0MA==",
+    "name": "agent.analyst",
+    "context": {
+      "trace_id": "d7ab74824edf39c8eb6e9ab85d6bccac",
+      "span_id": "406e24c602a7dfd8"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "04c1694fcede9716",
+    "start_time": "2026-12-18T17:25:26.368403+00:00",
+    "end_time": "2026-12-18T17:25:26.862446+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "analyst completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjozOQ==",
+    "name": "llm.analyst",
+    "context": {
+      "trace_id": "d7ab74824edf39c8eb6e9ab85d6bccac",
+      "span_id": "579b68b77f5b521b"
+    },
+    "span_kind": "LLM",
+    "parent_id": "406e24c602a7dfd8",
+    "start_time": "2026-12-18T17:25:26.368912+00:00",
+    "end_time": "2026-12-18T17:25:26.858343+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 451,
+      "llm.token_count.completion": 25,
+      "llm.token_count.total": 476,
+      "output.value": "{\"dataset_id\":\"modulo4-evaluacion\",\"candidate\":\"hybrid\",\"baseline\":\"semantic\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"analyst\", \"schema\": \"AnalysisPlan\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjozOA==",
+    "name": "agent.supervisor",
+    "context": {
+      "trace_id": "d7ab74824edf39c8eb6e9ab85d6bccac",
+      "span_id": "3a6ab5c766b59101"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "04c1694fcede9716",
+    "start_time": "2026-12-18T17:25:22.790823+00:00",
+    "end_time": "2026-12-18T17:25:26.366302+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "supervisor completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjozNw==",
+    "name": "llm.supervisor",
+    "context": {
+      "trace_id": "d7ab74824edf39c8eb6e9ab85d6bccac",
+      "span_id": "2fc2cfb2665031f7"
+    },
+    "span_kind": "LLM",
+    "parent_id": "3a6ab5c766b59101",
+    "start_time": "2026-12-18T17:25:22.791704+00:00",
+    "end_time": "2026-12-18T17:25:26.366226+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 843,
+      "llm.token_count.completion": 74,
+      "llm.token_count.total": 917,
+      "output.value": "{\"next_agent\":\"analyst\",\"instruction\":\"Calcular métricas de Precision@5, Recall@5 y latencia para el dataset de evaluación del módulo 4.\",\"reason\":\"Las fuentes técnicas están listas, pero faltan cálculos sobre el dataset de evaluación.\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"supervisor\", \"schema\": \"Decision\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjozNg==",
+    "name": "agent.researcher",
+    "context": {
+      "trace_id": "d7ab74824edf39c8eb6e9ab85d6bccac",
+      "span_id": "202287c53349b866"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "04c1694fcede9716",
+    "start_time": "2026-12-18T17:25:22.260692+00:00",
+    "end_time": "2026-12-18T17:25:22.788697+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "researcher completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjozNQ==",
+    "name": "llm.researcher",
+    "context": {
+      "trace_id": "d7ab74824edf39c8eb6e9ab85d6bccac",
+      "span_id": "c51079c26ac827b6"
+    },
+    "span_kind": "LLM",
+    "parent_id": "202287c53349b866",
+    "start_time": "2026-12-18T17:25:22.260692+00:00",
+    "end_time": "2026-12-18T17:25:22.781350+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 187,
+      "llm.token_count.completion": 27,
+      "llm.token_count.total": 214,
+      "output.value": "{\"query\":\"diferencia búsqueda semántica híbrida RRF dataset evaluación módulo 4\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"researcher\", \"schema\": \"ResearchPlan\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjozNA==",
+    "name": "agent.supervisor",
+    "context": {
+      "trace_id": "d7ab74824edf39c8eb6e9ab85d6bccac",
+      "span_id": "e9efb2312f4e3edd"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "04c1694fcede9716",
+    "start_time": "2026-12-18T17:25:19.122182+00:00",
+    "end_time": "2026-12-18T17:25:22.258901+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "supervisor completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjozMw==",
+    "name": "llm.supervisor",
+    "context": {
+      "trace_id": "d7ab74824edf39c8eb6e9ab85d6bccac",
+      "span_id": "06260a3070a75de8"
+    },
+    "span_kind": "LLM",
+    "parent_id": "e9efb2312f4e3edd",
+    "start_time": "2026-12-18T17:25:19.122182+00:00",
+    "end_time": "2026-12-18T17:25:22.258901+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 730,
+      "llm.token_count.completion": 70,
+      "llm.token_count.total": 800,
+      "output.value": "{\"next_agent\":\"researcher\",\"instruction\":\"Realizar una investigación sobre la diferencia entre búsqueda semántica e híbrida RRF usando el dataset de evaluación del módulo 4.\",\"reason\":\"Faltan fuentes para trabajar en la comparación de métricas.\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"supervisor\", \"schema\": \"Decision\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjozMg==",
+    "name": "task.execute",
+    "context": {
+      "trace_id": "7fcf7daa819f86c1c4d3ec325f5e0962",
+      "span_id": "5d2e6b3265e568e3"
+    },
+    "span_kind": "CHAIN",
+    "parent_id": null,
+    "start_time": "2026-12-18T17:24:58.129587+00:00",
+    "end_time": "2026-12-18T17:25:19.059830+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "metadata.job_id": "d1ce3b6d-20f1-4954-bf1b-33926901076a",
+      "metadata.batch_id": "load-20261218T172342",
+      "metadata.operation": "analyze",
+      "output.value": "La búsqueda semántica usa embeddings para recuperar documentos basándose en la similitud entre los mismos. Por otro lado, la búsqueda híbrida RRF combina los rankings de búsqueda semántica y léxica mediante RRF, fusionando las posiciones de ambos rankings sin sumar directamente los scores de escalas distintas. En el experimento, se usaron pesos 0,5 para ambos rankings y un constante de 60. La búsqueda híbrida busca mejorar la cobertura, pero no necesariamente mejora las métricas medias. El análisis recibido indica que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5, lo que sugiere que no hay una mejora empírica notoria. Sin embargo, el análisis también reconoce que hay un empate en términos de calidad en este dataset. Las limitaciones incluyen un corpus de práctica limitado a cinco preguntas, sin repeticiones estadísticas y sin considerar la latencia de inicialización y generación del LLM.\n\n| Método | Precision@5 | Recall@5 | Latencia media (ms) |\n|---|---:|---:|---:|\n| semantic | 0.3200 | 0.8333 | 242.31 |\n| bm25 | 0.2800 | 0.7667 | 2.90 |\n| hybrid | 0.3200 | 0.8333 | 238.15 |\n\nLa calidad media empata en este dataset. Dado que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5 y que hay un empate en términos de calidad en este dataset, no conviene adoptar el híbrido sin más pruebas. Es importante tener en cuenta las limitaciones del experimento, como el tamaño reducido del corpus de práctica y la falta de repeticiones estadísticas. Además, la latencia de una ejecución sin repeticiones estadísticas no debe ser tomada en cuenta.\n\nLimitaciones: Sólo cinco preguntas del corpus de práctica; no generalizar. Latencia de una ejecución sin repeticiones estadísticas. La medición excluye inicialización y generación del LLM.\n\nFuentes:\n- [tecnica-recuperacion](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/README.md)\n- [experimento-modulo4](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/results/evaluation.json)",
+      "session.id": "d1ce3b6d-20f1-4954-bf1b-33926901076a",
+      "input.value": "{\"question\": \"Investig\\u00e1 la diferencia entre b\\u00fasqueda sem\\u00e1ntica e h\\u00edbrida RRF. Us\\u00e1 el dataset de evaluaci\\u00f3n del m\\u00f3dulo 4 para comparar hybrid contra semantic en Precision@5, Recall@5 y latencia. Recomend\\u00e1 si conviene adoptar el h\\u00edbrido y explic\\u00e1 las limitaciones.\", \"operation\": \"analyze\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjozMQ==",
+    "name": "agent.publish",
+    "context": {
+      "trace_id": "7fcf7daa819f86c1c4d3ec325f5e0962",
+      "span_id": "2dd461ee7c9eb065"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "5d2e6b3265e568e3",
+    "start_time": "2026-12-18T17:25:19.046925+00:00",
+    "end_time": "2026-12-18T17:25:19.046925+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "publish completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjozMA==",
+    "name": "agent.human_approval",
+    "context": {
+      "trace_id": "7fcf7daa819f86c1c4d3ec325f5e0962",
+      "span_id": "0b9ed6f031b3677b"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "5d2e6b3265e568e3",
+    "start_time": "2026-12-18T17:25:19.045843+00:00",
+    "end_time": "2026-12-18T17:25:19.045843+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "human_approval completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjoyOQ==",
+    "name": "agent.synthesize",
+    "context": {
+      "trace_id": "7fcf7daa819f86c1c4d3ec325f5e0962",
+      "span_id": "c4a4e9913bd0d5fa"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "5d2e6b3265e568e3",
+    "start_time": "2026-12-18T17:25:11.706243+00:00",
+    "end_time": "2026-12-18T17:25:19.043664+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "synthesize completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjoyOA==",
+    "name": "llm.synthesis",
+    "context": {
+      "trace_id": "7fcf7daa819f86c1c4d3ec325f5e0962",
+      "span_id": "60e52d2eb98273f1"
+    },
+    "span_kind": "LLM",
+    "parent_id": "c4a4e9913bd0d5fa",
+    "start_time": "2026-12-18T17:25:11.706762+00:00",
+    "end_time": "2026-12-18T17:25:19.043664+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 1327,
+      "llm.token_count.completion": 386,
+      "llm.token_count.total": 1713,
+      "output.value": "{\"explanation\":\"La búsqueda semántica usa embeddings para recuperar documentos basándose en la similitud entre los mismos. Por otro lado, la búsqueda híbrida RRF combina los rankings de búsqueda semántica y léxica mediante RRF, fusionando las posiciones de ambos rankings sin sumar directamente los scores de escalas distintas. En el experimento, se usaron pesos 0,5 para ambos rankings y un constante de 60. La búsqueda híbrida busca mejorar la cobertura, pero no necesariamente mejora las métricas medias. El análisis recibido indica que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5, lo que sugiere que no hay una mejora empírica notoria. Sin embargo, el análisis también reconoce que hay un empate en términos de calidad en este dataset. Las limitaciones incluyen un corpus de práctica limitado a cinco preguntas, sin repeticiones estadísticas y sin considerar la latencia de inicialización y generación del LLM.\",\"recommendation\":\"Dado que la búsqueda híbrida no supera a la búsqueda semántica en términos de Precision@5 y Recall@5 y que hay un empate en términos de calidad en este dataset, no conviene adoptar el híbrido sin más pruebas. Es importante tener en cuenta las limitaciones del experimento, como el tamaño reducido del corpus de práctica y la falta de repeticiones estadísticas. Además, la latencia de una ejecución sin repeticiones estadísticas no debe ser tomada en cuenta.\",\"citations\":[\"experimento-modulo4\",\"tecnica-recuperacion\"]}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"synthesis\", \"schema\": \"Synthesis\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjoyNw==",
+    "name": "agent.validation",
+    "context": {
+      "trace_id": "7fcf7daa819f86c1c4d3ec325f5e0962",
+      "span_id": "f4cc6352134ab73b"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "5d2e6b3265e568e3",
+    "start_time": "2026-12-18T17:25:11.704635+00:00",
+    "end_time": "2026-12-18T17:25:11.704635+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "validation completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjoyNg==",
+    "name": "agent.supervisor",
+    "context": {
+      "trace_id": "7fcf7daa819f86c1c4d3ec325f5e0962",
+      "span_id": "66726207e27fd858"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "5d2e6b3265e568e3",
+    "start_time": "2026-12-18T17:25:06.470452+00:00",
+    "end_time": "2026-12-18T17:25:11.702502+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "supervisor completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjoyNQ==",
+    "name": "llm.supervisor",
+    "context": {
+      "trace_id": "7fcf7daa819f86c1c4d3ec325f5e0962",
+      "span_id": "99e4f9fed797d22c"
+    },
+    "span_kind": "LLM",
+    "parent_id": "66726207e27fd858",
+    "start_time": "2026-12-18T17:25:06.470452+00:00",
+    "end_time": "2026-12-18T17:25:11.701962+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 1234,
+      "llm.token_count.completion": 52,
+      "llm.token_count.total": 1286,
+      "output.value": "{\"next_agent\":\"synthesize\",\"instruction\":\"Redactar explicación y recomendación final basada en los resultados de análisis.\",\"reason\":\"Los análisis ya están completos y no hay chequeos pendientes.\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"supervisor\", \"schema\": \"Decision\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjoyNA==",
+    "name": "agent.analyst",
+    "context": {
+      "trace_id": "7fcf7daa819f86c1c4d3ec325f5e0962",
+      "span_id": "e23f2130844888c2"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "5d2e6b3265e568e3",
+    "start_time": "2026-12-18T17:25:05.939850+00:00",
+    "end_time": "2026-12-18T17:25:06.467444+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "analyst completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjoyMw==",
+    "name": "llm.analyst",
+    "context": {
+      "trace_id": "7fcf7daa819f86c1c4d3ec325f5e0962",
+      "span_id": "7e3b025bfbd62e60"
+    },
+    "span_kind": "LLM",
+    "parent_id": "e23f2130844888c2",
+    "start_time": "2026-12-18T17:25:05.941742+00:00",
+    "end_time": "2026-12-18T17:25:06.462930+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 451,
+      "llm.token_count.completion": 25,
+      "llm.token_count.total": 476,
+      "output.value": "{\"dataset_id\":\"modulo4-evaluacion\",\"candidate\":\"hybrid\",\"baseline\":\"semantic\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"analyst\", \"schema\": \"AnalysisPlan\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjoyMg==",
+    "name": "agent.supervisor",
+    "context": {
+      "trace_id": "7fcf7daa819f86c1c4d3ec325f5e0962",
+      "span_id": "85faa1fc7db5e61b"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "5d2e6b3265e568e3",
+    "start_time": "2026-12-18T17:25:01.965469+00:00",
+    "end_time": "2026-12-18T17:25:05.937695+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "supervisor completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjoyMQ==",
+    "name": "llm.supervisor",
+    "context": {
+      "trace_id": "7fcf7daa819f86c1c4d3ec325f5e0962",
+      "span_id": "32f9087fb159350c"
+    },
+    "span_kind": "LLM",
+    "parent_id": "85faa1fc7db5e61b",
+    "start_time": "2026-12-18T17:25:01.970467+00:00",
+    "end_time": "2026-12-18T17:25:05.937695+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 843,
+      "llm.token_count.completion": 74,
+      "llm.token_count.total": 917,
+      "output.value": "{\"next_agent\":\"analyst\",\"instruction\":\"Calcular métricas de Precision@5, Recall@5 y latencia para el dataset de evaluación del módulo 4.\",\"reason\":\"Las fuentes técnicas están listas, pero faltan cálculos sobre el dataset de evaluación.\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"supervisor\", \"schema\": \"Decision\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjoyMA==",
+    "name": "agent.researcher",
+    "context": {
+      "trace_id": "7fcf7daa819f86c1c4d3ec325f5e0962",
+      "span_id": "dd23def756677904"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "5d2e6b3265e568e3",
+    "start_time": "2026-12-18T17:25:01.389021+00:00",
+    "end_time": "2026-12-18T17:25:01.963461+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "researcher completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjoxOQ==",
+    "name": "llm.researcher",
+    "context": {
+      "trace_id": "7fcf7daa819f86c1c4d3ec325f5e0962",
+      "span_id": "62c05ba32704b52d"
+    },
+    "span_kind": "LLM",
+    "parent_id": "dd23def756677904",
+    "start_time": "2026-12-18T17:25:01.389551+00:00",
+    "end_time": "2026-12-18T17:25:01.955711+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 187,
+      "llm.token_count.completion": 27,
+      "llm.token_count.total": 214,
+      "output.value": "{\"query\":\"diferencia búsqueda semántica híbrida RRF dataset evaluación módulo 4\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"researcher\", \"schema\": \"ResearchPlan\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjoxOA==",
+    "name": "agent.supervisor",
+    "context": {
+      "trace_id": "7fcf7daa819f86c1c4d3ec325f5e0962",
+      "span_id": "12219b1305d015dd"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "5d2e6b3265e568e3",
+    "start_time": "2026-12-18T17:24:58.134729+00:00",
+    "end_time": "2026-12-18T17:25:01.386253+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "supervisor completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjoxNw==",
+    "name": "llm.supervisor",
+    "context": {
+      "trace_id": "7fcf7daa819f86c1c4d3ec325f5e0962",
+      "span_id": "01d88dd45cfe3fda"
+    },
+    "span_kind": "LLM",
+    "parent_id": "12219b1305d015dd",
+    "start_time": "2026-12-18T17:24:58.134729+00:00",
+    "end_time": "2026-12-18T17:25:01.385712+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 730,
+      "llm.token_count.completion": 70,
+      "llm.token_count.total": 800,
+      "output.value": "{\"next_agent\":\"researcher\",\"instruction\":\"Realizar una investigación sobre la diferencia entre búsqueda semántica e híbrida RRF usando el dataset de evaluación del módulo 4.\",\"reason\":\"Faltan fuentes para trabajar en la comparación de métricas.\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"supervisor\", \"schema\": \"Decision\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjoxNg==",
+    "name": "task.execute",
+    "context": {
+      "trace_id": "26495675b3785123aca302c3b877b46d",
+      "span_id": "ef855fb4d17d81e3"
+    },
+    "span_kind": "CHAIN",
+    "parent_id": null,
+    "start_time": "2026-12-18T17:24:09.332218+00:00",
+    "end_time": "2026-12-18T17:24:58.071965+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "metadata.job_id": "a668c9cc-672b-4b6f-b816-cbdd2ba13454",
+      "metadata.batch_id": "load-20261218T172342",
+      "metadata.operation": "analyze",
+      "output.value": "La búsqueda semántica usa embeddings para recuperar documentos basándose en la similitud entre los mismos. Por otro lado, la búsqueda híbrida RRF combina los rankings de búsqueda semántica y léxica mediante RRF, fusionando las posiciones de ambos rankings sin sumar directamente los scores de escalas distintas. En el experimento, se usaron pesos 0,5 para ambos rankings y un constante de 60. La búsqueda híbrida busca mejorar la cobertura al combinar las ventajas de ambas técnicas. Sin embargo, el análisis del dataset de evaluación del módulo 4 muestra que la búsqueda híbrida no mejora las métricas medias en Precision@5 y Recall@5 en comparación con la búsqueda semántica. Además, la conclusión del análisis no puede afirmar que el híbrido mejore las métricas en general, sino que solo en este dataset. Las limitaciones incluyen el tamaño reducido del corpus de práctica y la falta de repeticiones estadísticas, así como la medición de latencia que excluye la inicialización y la generación del LLM. Por lo tanto, aunque la búsqueda híbrida tiene potencial teórico, no se evidencia una mejora empírica en este experimento.\n\n| Método | Precision@5 | Recall@5 | Latencia media (ms) |\n|---|---:|---:|---:|\n| semantic | 0.3200 | 0.8333 | 242.31 |\n| bm25 | 0.2800 | 0.7667 | 2.90 |\n| hybrid | 0.3200 | 0.8333 | 238.15 |\n\nLa calidad media empata en este dataset. Dado que la búsqueda híbrida no mejora las métricas medias en este dataset y no se puede generalizar a un conjunto más amplio de preguntas, no conviene adoptar el híbrido en este momento. Es preferible mantener la búsqueda semántica como método base, ya que no hay evidencia de mejora en este experimento. Sin embargo, es importante reconocer que la búsqueda híbrida tiene potencial teórico y podría ser una opción a considerar en futuros experimentos con un corpus más amplio.\n\nLimitaciones: Sólo cinco preguntas del corpus de práctica; no generalizar. Latencia de una ejecución sin repeticiones estadísticas. La medición excluye inicialización y generación del LLM.\n\nFuentes:\n- [tecnica-recuperacion](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/README.md)\n- [experimento-modulo4](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/results/evaluation.json)",
+      "session.id": "a668c9cc-672b-4b6f-b816-cbdd2ba13454",
+      "input.value": "{\"question\": \"Investig\\u00e1 la diferencia entre b\\u00fasqueda sem\\u00e1ntica e h\\u00edbrida RRF. Us\\u00e1 el dataset de evaluaci\\u00f3n del m\\u00f3dulo 4 para comparar hybrid contra semantic en Precision@5, Recall@5 y latencia. Recomend\\u00e1 si conviene adoptar el h\\u00edbrido y explic\\u00e1 las limitaciones.\", \"operation\": \"analyze\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjoxNQ==",
+    "name": "agent.publish",
+    "context": {
+      "trace_id": "26495675b3785123aca302c3b877b46d",
+      "span_id": "b49c5dc12a1da9a2"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "ef855fb4d17d81e3",
+    "start_time": "2026-12-18T17:24:58.058307+00:00",
+    "end_time": "2026-12-18T17:24:58.058307+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "publish completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjoxNA==",
+    "name": "agent.human_approval",
+    "context": {
+      "trace_id": "26495675b3785123aca302c3b877b46d",
+      "span_id": "b553739f165adedd"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "ef855fb4d17d81e3",
+    "start_time": "2026-12-18T17:24:58.056172+00:00",
+    "end_time": "2026-12-18T17:24:58.056172+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "human_approval completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjoxMw==",
+    "name": "agent.synthesize",
+    "context": {
+      "trace_id": "26495675b3785123aca302c3b877b46d",
+      "span_id": "482be2d1f6981e2b"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "ef855fb4d17d81e3",
+    "start_time": "2026-12-18T17:24:43.066030+00:00",
+    "end_time": "2026-12-18T17:24:58.054570+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "synthesize completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjoxMg==",
+    "name": "llm.synthesis",
+    "context": {
+      "trace_id": "26495675b3785123aca302c3b877b46d",
+      "span_id": "ab7e835c61ef895b"
+    },
+    "span_kind": "LLM",
+    "parent_id": "482be2d1f6981e2b",
+    "start_time": "2026-12-18T17:24:43.067029+00:00",
+    "end_time": "2026-12-18T17:24:58.054245+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 1327,
+      "llm.token_count.completion": 436,
+      "llm.token_count.total": 1763,
+      "output.value": "{\"explanation\":\"La búsqueda semántica usa embeddings para recuperar documentos basándose en la similitud entre los mismos. Por otro lado, la búsqueda híbrida RRF combina los rankings de búsqueda semántica y léxica mediante RRF, fusionando las posiciones de ambos rankings sin sumar directamente los scores de escalas distintas. En el experimento, se usaron pesos 0,5 para ambos rankings y un constante de 60. La búsqueda híbrida busca mejorar la cobertura al combinar las ventajas de ambas técnicas. Sin embargo, el análisis del dataset de evaluación del módulo 4 muestra que la búsqueda híbrida no mejora las métricas medias en Precision@5 y Recall@5 en comparación con la búsqueda semántica. Además, la conclusión del análisis no puede afirmar que el híbrido mejore las métricas en general, sino que solo en este dataset. Las limitaciones incluyen el tamaño reducido del corpus de práctica y la falta de repeticiones estadísticas, así como la medición de latencia que excluye la inicialización y la generación del LLM. Por lo tanto, aunque la búsqueda híbrida tiene potencial teórico, no se evidencia una mejora empírica en este experimento.\",\"recommendation\":\"Dado que la búsqueda híbrida no mejora las métricas medias en este dataset y no se puede generalizar a un conjunto más amplio de preguntas, no conviene adoptar el híbrido en este momento. Es preferible mantener la búsqueda semántica como método base, ya que no hay evidencia de mejora en este experimento. Sin embargo, es importante reconocer que la búsqueda híbrida tiene potencial teórico y podría ser una opción a considerar en futuros experimentos con un corpus más amplio.\",\"citations\":[\"experimento-modulo4\",\"tecnica-recuperacion\"]}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"synthesis\", \"schema\": \"Synthesis\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjoxMQ==",
+    "name": "agent.validation",
+    "context": {
+      "trace_id": "26495675b3785123aca302c3b877b46d",
+      "span_id": "0aeb9e4a4d503cde"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "ef855fb4d17d81e3",
+    "start_time": "2026-12-18T17:24:43.061840+00:00",
+    "end_time": "2026-12-18T17:24:43.062380+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "validation completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3BhbjoxMA==",
+    "name": "agent.supervisor",
+    "context": {
+      "trace_id": "26495675b3785123aca302c3b877b46d",
+      "span_id": "d37432a71907ce2b"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "ef855fb4d17d81e3",
+    "start_time": "2026-12-18T17:24:37.912141+00:00",
+    "end_time": "2026-12-18T17:24:43.059050+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "supervisor completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo5",
+    "name": "llm.supervisor",
+    "context": {
+      "trace_id": "26495675b3785123aca302c3b877b46d",
+      "span_id": "ddc24fd22eb21ddb"
+    },
+    "span_kind": "LLM",
+    "parent_id": "d37432a71907ce2b",
+    "start_time": "2026-12-18T17:24:37.913152+00:00",
+    "end_time": "2026-12-18T17:24:43.059050+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 1234,
+      "llm.token_count.completion": 52,
+      "llm.token_count.total": 1286,
+      "output.value": "{\"next_agent\":\"synthesize\",\"instruction\":\"Redactar explicación y recomendación final basada en los resultados de análisis.\",\"reason\":\"Los análisis ya están completos y no hay chequeos pendientes.\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"supervisor\", \"schema\": \"Decision\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo4",
+    "name": "agent.analyst",
+    "context": {
+      "trace_id": "26495675b3785123aca302c3b877b46d",
+      "span_id": "2808d3356f9ce072"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "ef855fb4d17d81e3",
+    "start_time": "2026-12-18T17:24:35.336999+00:00",
+    "end_time": "2026-12-18T17:24:37.909620+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "analyst completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo3",
+    "name": "llm.analyst",
+    "context": {
+      "trace_id": "26495675b3785123aca302c3b877b46d",
+      "span_id": "88037a668715a692"
+    },
+    "span_kind": "LLM",
+    "parent_id": "2808d3356f9ce072",
+    "start_time": "2026-12-18T17:24:35.337534+00:00",
+    "end_time": "2026-12-18T17:24:37.905159+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 451,
+      "llm.token_count.completion": 25,
+      "llm.token_count.total": 476,
+      "output.value": "{\"dataset_id\":\"modulo4-evaluacion\",\"candidate\":\"hybrid\",\"baseline\":\"semantic\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"analyst\", \"schema\": \"AnalysisPlan\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo2",
+    "name": "agent.supervisor",
+    "context": {
+      "trace_id": "26495675b3785123aca302c3b877b46d",
+      "span_id": "2ac93b09c4307a82"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "ef855fb4d17d81e3",
+    "start_time": "2026-12-18T17:24:31.607438+00:00",
+    "end_time": "2026-12-18T17:24:35.333789+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "supervisor completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo1",
+    "name": "llm.supervisor",
+    "context": {
+      "trace_id": "26495675b3785123aca302c3b877b46d",
+      "span_id": "4a9db4ea98184a6a"
+    },
+    "span_kind": "LLM",
+    "parent_id": "2ac93b09c4307a82",
+    "start_time": "2026-12-18T17:24:31.608439+00:00",
+    "end_time": "2026-12-18T17:24:35.333789+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 843,
+      "llm.token_count.completion": 74,
+      "llm.token_count.total": 917,
+      "output.value": "{\"next_agent\":\"analyst\",\"instruction\":\"Calcular métricas de Precision@5, Recall@5 y latencia para el dataset de evaluación del módulo 4.\",\"reason\":\"Las fuentes técnicas están listas, pero faltan cálculos sobre el dataset de evaluación.\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"supervisor\", \"schema\": \"Decision\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjo0",
+    "name": "agent.researcher",
+    "context": {
+      "trace_id": "26495675b3785123aca302c3b877b46d",
+      "span_id": "4a24712e95e289bc"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "ef855fb4d17d81e3",
+    "start_time": "2026-12-18T17:24:30.051813+00:00",
+    "end_time": "2026-12-18T17:24:31.605439+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "researcher completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjoz",
+    "name": "llm.researcher",
+    "context": {
+      "trace_id": "26495675b3785123aca302c3b877b46d",
+      "span_id": "31af961370bee68b"
+    },
+    "span_kind": "LLM",
+    "parent_id": "4a24712e95e289bc",
+    "start_time": "2026-12-18T17:24:30.051813+00:00",
+    "end_time": "2026-12-18T17:24:31.566112+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 187,
+      "llm.token_count.completion": 27,
+      "llm.token_count.total": 214,
+      "output.value": "{\"query\":\"diferencia búsqueda semántica híbrida RRF dataset evaluación módulo 4\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"researcher\", \"schema\": \"ResearchPlan\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjoy",
+    "name": "agent.supervisor",
+    "context": {
+      "trace_id": "26495675b3785123aca302c3b877b46d",
+      "span_id": "3a93dc5915a6c045"
+    },
+    "span_kind": "AGENT",
+    "parent_id": "ef855fb4d17d81e3",
+    "start_time": "2026-12-18T17:24:09.349349+00:00",
+    "end_time": "2026-12-18T17:24:30.044889+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "output.value": "supervisor completed"
+    },
+    "events": []
+  },
+  {
+    "id": "U3Bhbjox",
+    "name": "llm.supervisor",
+    "context": {
+      "trace_id": "26495675b3785123aca302c3b877b46d",
+      "span_id": "e530ed9373fcc783"
+    },
+    "span_kind": "LLM",
+    "parent_id": "3a93dc5915a6c045",
+    "start_time": "2026-12-18T17:24:09.350346+00:00",
+    "end_time": "2026-12-18T17:24:30.044889+00:00",
+    "status_code": "UNSET",
+    "status_message": "",
+    "attributes": {
+      "llm.model_name": "qwen2.5:3b",
+      "llm.provider": "ollama",
+      "llm.token_count.prompt": 730,
+      "llm.token_count.completion": 70,
+      "llm.token_count.total": 800,
+      "output.value": "{\"next_agent\":\"researcher\",\"instruction\":\"Realizar una investigación sobre la diferencia entre búsqueda semántica e híbrida RRF usando el dataset de evaluación del módulo 4.\",\"reason\":\"Faltan fuentes para trabajar en la comparación de métricas.\"}",
+      "output.mime_type": "application/json",
+      "input.value": "{\"role\": \"supervisor\", \"schema\": \"Decision\"}",
+      "input.mime_type": "application/json"
+    },
+    "events": []
+  }
+]
