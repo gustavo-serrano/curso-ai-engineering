@@ -1,0 +1,37 @@
+{
+  "public_repository": "https://github.com/gustavo-serrano/curso-ai-engineering",
+  "clean_clone_verified_commit": "b20216a80deb662768244c98eb3cacded0c5d064",
+  "public_clone": {
+    "credentials_disabled": true,
+    "depth": 1,
+    "sparse_checkout": "Entrega final",
+    "new_virtual_environment": true,
+    "python": "3.12.16",
+    "dependencies": "requirements-dev.txt",
+    "installer": "uv pip install --index-strategy unsafe-best-match; PyPI and official PyTorch CPU index",
+    "installed_packages": 195,
+    "dependency_check": "All installed packages are compatible"
+  },
+  "checks": {
+    "RUN_REDIS_TESTS=1 python scripts/run_tests.py": "12 passed in 13.05s",
+    "python -m ruff check app tests scripts": "All checks passed!",
+    "python -m ruff format --check app tests scripts": "39 files already formatted",
+    "git status --short in clean clone": "empty"
+  },
+  "real_runs": {
+    "concurrent_api_requests": 5,
+    "done_jobs": 5,
+    "batch_id": "load-20261218T182422",
+    "phoenix_exported_spans": 90,
+    "llm_calls": 30,
+    "api_worker_restart_and_contextual_followup": "DONE; memory_restart.json and checkpoint_after_restart.json",
+    "human_approval": "WAITING_APPROVAL -> DONE; report exists",
+    "human_rejection": "WAITING_APPROVAL -> REJECTED; no report",
+    "rag": "Real E5 and BM25/RRF; technical, FastAPI and no-match probes",
+    "startup": "All four services started on unused ports; 48.59 seconds; startup_real.json"
+  },
+  "test_doubles": "Unit tests use TinyEmbedder and ScriptedModel; real runs use E5 and Ollama",
+  "docker_compose_executed": false,
+  "paid_openai_execution_tested": false,
+  "deployment": "local Windows; source and selected evidence published to GitHub"
+}

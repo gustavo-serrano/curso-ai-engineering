@@ -334,6 +334,13 @@ reales. Cada prueba de Redis usa un prefijo con UUID y limpia sólo sus claves.
 desarrollo. Para otro sistema operativo usar los requisitos directos; el lock
 no promete reproducir exactamente todos los paquetes de plataforma.
 
+Se verificó además un clon público sin credenciales del commit `b20216a`, en un
+venv nuevo: 195 dependencias compatibles, doce tests aprobados en 13,05 segundos,
+Ruff y formato correctos, árbol Git limpio. El detalle está en
+[verification.json](evidence/verification.json). La instalación del clon usó uv
+con `--index-strategy unsafe-best-match` para resolver entre PyPI y el índice
+CPU oficial de PyTorch; los comandos de instalación anteriores usan pip.
+
 ```text
 app/
   main.py, schemas.py, config.py  # API y contratos
