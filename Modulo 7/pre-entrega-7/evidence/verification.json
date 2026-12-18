@@ -1,0 +1,25 @@
+{
+  "public_repository": "https://github.com/gustavo-serrano/curso-ai-engineering",
+  "clean_clone_verified_commit": "9b923f1576f5b29dd0c24e05680f89b9d8496570",
+  "clone": {
+    "credentials_disabled": true,
+    "depth": 1,
+    "sparse_checkout": "Modulo 7",
+    "new_virtual_environment": true,
+    "python": "3.12.16",
+    "dependencies": "requirements-dev.txt",
+    "installer": "uv pip install --offline (download cache, no existing site-packages)",
+    "packages_installed": 170
+  },
+  "checks": {
+    "RUN_REDIS_TESTS=1 python scripts/run_tests.py": "7 passed in 15.45s",
+    "python -m ruff check app tests scripts": "All checks passed!",
+    "python -m ruff format --check app tests scripts": "32 files already formatted",
+    "git status --short in clean clone": "empty"
+  },
+  "test_model": "ScriptedModel; real Redis persistence test included",
+  "load_test_model": "Actual Ollama qwen2.5:3b; see load_run.json and Phoenix screenshots",
+  "docker_compose_executed": false,
+  "paid_openai_execution_tested": false,
+  "deployment": "local; source code published to GitHub"
+}

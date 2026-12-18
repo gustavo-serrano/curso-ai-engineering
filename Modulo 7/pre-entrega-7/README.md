@@ -298,6 +298,11 @@ y ejecutar `python scripts/run_tests.py`. `requirements-lock.txt` registra las
 170 versiones del entorno Windows completo, incluido desarrollo; no se promete
 ese lock como solución idéntica para todos los sistemas operativos.
 
+Se verificó además un clon público sin credenciales del commit `9b923f1`, con un
+venv nuevo y 170 paquetes instalados desde caché: siete tests aprobados en 15,45 s,
+Ruff y formato correctos, árbol Git limpio. Detalle en
+[verification.json](evidence/verification.json).
+
 Redis Streams permite recuperar mensajes pendientes con `XAUTOCLAIM`; heartbeat,
 lease y límite de intentos reducen duplicados y recuperaciones infinitas. La
 entrega es **al menos una vez**. La escritura final es idempotente por `job_id`;
