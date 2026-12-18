@@ -1,0 +1,55 @@
+{
+  "batch_id": "load-20261218T182422",
+  "source": "Phoenix REST export; raw spans included",
+  "root_spans": [
+    {
+      "trace_id": "692dd8b5f4560b796729a9f668b6f2a0",
+      "seconds": 18.800975
+    },
+    {
+      "trace_id": "760878bb287f22aaaa978b75c5477ee3",
+      "seconds": 18.852153
+    },
+    {
+      "trace_id": "107b229268def7873c8fc94da4bfcdc7",
+      "seconds": 19.295386
+    },
+    {
+      "trace_id": "ba10f96073c1f1eb4c55b139e96ad8c2",
+      "seconds": 18.179123
+    },
+    {
+      "trace_id": "f47d5285ab313697d68a03c61926fc51",
+      "seconds": 25.148381
+    }
+  ],
+  "execution_p95_seconds_recomputed": 23.977781999999998,
+  "enqueue_p95_ms": 277.76091997511685,
+  "llm_roles": {
+    "llm.synthesis": {
+      "calls": 5,
+      "input_tokens": 5595,
+      "output_tokens": 1454,
+      "seconds": 33.051904
+    },
+    "llm.supervisor": {
+      "calls": 15,
+      "input_tokens": 13980,
+      "output_tokens": 1040,
+      "seconds": 60.249458000000004
+    },
+    "llm.analyst": {
+      "calls": 5,
+      "input_tokens": 2300,
+      "output_tokens": 150,
+      "seconds": 3.0959359999999996
+    },
+    "llm.researcher": {
+      "calls": 5,
+      "input_tokens": 1010,
+      "output_tokens": 150,
+      "seconds": 3.151882
+    }
+  },
+  "note": "Costos: ver captura del dashboard; este script no calcula tarifas ni costos."
+}

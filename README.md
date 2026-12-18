@@ -1,6 +1,10 @@
 # curso-ai-engineering
 Ejercicios y proyectos del curso AI Engineering de Coderhouse. Python, LLMs y arquitecturas de inteligencia artificial.
 
+**[Entrega final · The Intelligence System](Entrega%20final/intelligence-system/README.md)**:
+RAG híbrido con embeddings reales, supervisor multiagente, API asíncrona,
+conversaciones y checkpoints Redis, aprobación humana y trazas Phoenix.
+
 ## Entregas
 
 | Módulo | Proyecto |
@@ -12,6 +16,7 @@ Ejercicios y proyectos del curso AI Engineering de Coderhouse. Python, LLMs y ar
 | **5** | **[Agente de razonamiento cíclico con memoria persistente](Modulo%205/pre-entrega-5/README.md)** |
 | **6** | **[Orquestador multi-agente de investigación y análisis](Modulo%206/pre-entrega-6/README.md)** |
 | **7** | **[API asíncrona, Redis, observabilidad y aprobación humana](Modulo%207/pre-entrega-7/README.md)** |
+| **Final** | **[The Intelligence System](Entrega%20final/intelligence-system/README.md)** |
 
 El módulo 5 incluye un StateGraph asíncrono, herramientas propias, memoria SQLite por `thread_id`,
 22 pruebas locales aprobadas y trazas de ejecución simuladas identificadas como tales.

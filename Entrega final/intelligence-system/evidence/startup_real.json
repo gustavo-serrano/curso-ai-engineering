@@ -1,0 +1,13 @@
+{
+  "single_command": "python scripts/run.py",
+  "initial_ports_unused": true,
+  "api_health": {
+    "status": "ok",
+    "redis": "ok"
+  },
+  "phoenix_http_status": 200,
+  "redis_ping": true,
+  "worker_consumers": 1,
+  "startup_seconds": 48.59,
+  "scope": "Native Windows; Redis, Phoenix, API and worker started by runner"
+}

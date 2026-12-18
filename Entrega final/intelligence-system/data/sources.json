@@ -1,0 +1,23 @@
+[
+  {
+    "source_id": "tecnica-recuperacion",
+    "title": "Búsqueda semántica, BM25 e híbrida RRF",
+    "text": "Material didáctico original basado en el módulo 4. La búsqueda semántica recupera documentos por cercanía entre embeddings y puede encontrar paráfrasis. BM25 ordena por evidencia léxica y es útil para identificadores y términos exactos. La búsqueda híbrida RRF fusiona las posiciones de ambos rankings, sin sumar directamente scores de escalas distintas. En el experimento se usaron pesos 0,5 y 0,5, constante 60, deduplicación por chunk_id y top-5. Una mejora teórica de cobertura no implica una mejora empírica: hay que medir sobre el mismo conjunto de preguntas.",
+    "reference": "https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/README.md",
+    "dataset_id": null
+  },
+  {
+    "source_id": "experimento-modulo4",
+    "title": "Dataset de evaluación de recuperación semántica, BM25 e híbrida",
+    "text": "El dataset modulo4-evaluacion contiene los resultados observados en la pre-entrega 4: cinco preguntas, tres métodos semantic, bm25 y hybrid, Precision@5, Recall@5 y latencia en milisegundos. La unidad es chunk_id. La herramienta del analista puede recalcular los promedios desde las quince filas originales del archivo evaluation_modulo4.json. Es una copia del informe versionado del módulo 4, no una evaluación nueva ni una consulta actual a Pinecone. Para recomendar una estrategia comparar hybrid (candidato) contra semantic (base), reconocer el tamaño reducido del Golden Set y no atribuir significancia a latencias de una ejecución.",
+    "reference": "https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/results/evaluation.json",
+    "dataset_id": "modulo4-evaluacion"
+  },
+  {
+    "source_id": "limites-evaluacion",
+    "title": "Cómo interpretar métricas y limitaciones del experimento",
+    "text": "En esta evaluación de recuperación, Precision@5 es relevantes recuperados dividido por cinco, y Recall@5 es relevantes recuperados dividido por relevantes etiquetados. Los promedios macro dan el mismo peso a cada pregunta. Sólo hay cinco consultas y juicios de relevancia acotados: no generalizar a todo RAG. La latencia excluye inicialización y generación; el orden fijo puede beneficiar cachés. No hubo repeticiones estadísticas ni pruebas de carga. Si los promedios de calidad empatan, la conclusión debe expresar empate en este dataset y evitar afirmar superioridad universal del método híbrido o del semántico.",
+    "reference": "https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/VERIFICATION.md",
+    "dataset_id": null
+  }
+]

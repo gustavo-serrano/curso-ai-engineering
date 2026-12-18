@@ -1,0 +1,57 @@
+{
+  "created_at": "2026-12-18T18:33:47.697966+00:00",
+  "paused": {
+    "job_id": "2cc21a3b-1fd2-4365-9ee0-8cd737d8552f",
+    "conversation_id": "58baa3e4-b11d-4a3d-85f9-f87f72f7a869",
+    "question": "Investigá RRF y compará hybrid contra semantic con las métricas del módulo 4.",
+    "operation": "publish_report",
+    "batch_id": "hitl-demo",
+    "status": "WAITING_APPROVAL",
+    "created_at": "2026-12-18T18:33:21.532089+00:00",
+    "started_at": "2026-12-18T18:33:21.537090+00:00",
+    "finished_at": null,
+    "attempts": 1,
+    "answer": "El análisis recibido indica que el método híbrido (hybrid) y el método semántico (semantic) obtuvieron métricas de precisión y recall similares en el dataset de evaluación del módulo 4. Ambos métodos mostraron un empate en términos de calidad, lo que se refleja en la conclusión del documento de evaluación. No se puede inferir que el híbrido mejore las métricas medias, ya que no se ha realizado una comparación estadísticamente significativa. Además, se mencionan limitaciones como el uso de solo cinco preguntas del corpus de práctica, lo que limita la generalización, y la ausencia de medición de latencia, que no se considera relevante para este análisis.\n\n| Método | Precision@5 | Recall@5 | Latencia media (ms) |\n|---|---:|---:|---:|\n| semantic | 0.3200 | 0.8333 | 242.31 |\n| bm25 | 0.2800 | 0.7667 | 2.90 |\n| hybrid | 0.3200 | 0.8333 | 238.15 |\n\nLa calidad media empata en este dataset. Basado en el análisis recibido, no se recomienda hacer una afirmación sobre la mejora del híbrido sobre el semántico. La conclusión del documento de evaluación es clara al señalar que los métodos empatan en términos de calidad. Se debe tener en cuenta las limitaciones mencionadas para interpretar los resultados adecuadamente.\n\nLimitaciones: Sólo cinco preguntas del corpus de práctica; no generalizar. Latencia de una ejecución sin repeticiones estadísticas. La medición excluye inicialización y generación del LLM.\n\nFuentes:\n- [experimento-modulo4](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/results/evaluation.json)\n- [limites-evaluacion](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/VERIFICATION.md)",
+    "error": null,
+    "interrupt": {
+      "action": "publish_report",
+      "critical": true,
+      "reason": "Escribir un informe es un efecto secundario.",
+      "job_id": "2cc21a3b-1fd2-4365-9ee0-8cd737d8552f",
+      "preview": "El análisis recibido indica que el método híbrido (hybrid) y el método semántico (semantic) obtuvieron métricas de precisión y recall similares en el dataset de evaluación del módulo 4. Ambos métodos mostraron un empate en términos de calidad, lo que se refleja en la conclusión del documento de evaluación. No se puede inferir que el híbrido mejore las métricas medias, ya que no se ha realizado una comparación estadísticamente significativa. Además, se mencionan limitaciones como el uso de solo c"
+    },
+    "approval": null,
+    "trace_id": "688145ceee9fee9b976ec2c27a71b467",
+    "report_path": null,
+    "token_usage": {
+      "input_tokens": 5200,
+      "output_tokens": 576
+    }
+  },
+  "result": {
+    "job_id": "2cc21a3b-1fd2-4365-9ee0-8cd737d8552f",
+    "conversation_id": "58baa3e4-b11d-4a3d-85f9-f87f72f7a869",
+    "question": "Investigá RRF y compará hybrid contra semantic con las métricas del módulo 4.",
+    "operation": "publish_report",
+    "batch_id": "hitl-demo",
+    "status": "REJECTED",
+    "created_at": "2026-12-18T18:33:21.532089+00:00",
+    "started_at": "2026-12-18T18:33:21.537090+00:00",
+    "finished_at": "2026-12-18T18:33:45.752473+00:00",
+    "attempts": 2,
+    "answer": "Publicación rechazada por el revisor.",
+    "error": null,
+    "interrupt": null,
+    "approval": {
+      "approved": false,
+      "approver": "demo-external-reviewer"
+    },
+    "trace_id": "2fbe41360923164efe5f077949f20473",
+    "report_path": null,
+    "token_usage": {
+      "input_tokens": 5200,
+      "output_tokens": 576
+    }
+  },
+  "approval_from": "external_demo_client"
+}

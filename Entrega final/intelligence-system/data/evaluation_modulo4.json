@@ -1,0 +1,234 @@
+{
+  "corpus_version": "930479d2dd403a738fb04d811bd2e41ff512e4d2b3cf3e72a16140c1693ba447",
+  "unit": "chunk_id",
+  "rows": [
+    {
+      "question_id": "q1",
+      "mode": "semantic",
+      "retrieved_ids": [
+        "fastapi:001:dc033a7e7fa101d9",
+        "asyncio:002:37ff4a66670fa2f1",
+        "asyncio:001:d53d7fe53df7f0b4",
+        "redis:003:461ef7ae430a272a",
+        "redis:002:2c67618835983b11"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 0.5,
+      "latency_ms": 211.77870000246912
+    },
+    {
+      "question_id": "q1",
+      "mode": "bm25",
+      "retrieved_ids": [
+        "asyncio:001:d53d7fe53df7f0b4",
+        "asyncio:002:37ff4a66670fa2f1",
+        "fastapi:001:dc033a7e7fa101d9",
+        "redis:001:0056cc75ee859ff6",
+        "asyncio:003:4cbc336017cb9c14"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 0.5,
+      "latency_ms": 4.977299948222935
+    },
+    {
+      "question_id": "q1",
+      "mode": "hybrid",
+      "retrieved_ids": [
+        "fastapi:001:dc033a7e7fa101d9",
+        "asyncio:001:d53d7fe53df7f0b4",
+        "asyncio:002:37ff4a66670fa2f1",
+        "asyncio:003:4cbc336017cb9c14",
+        "pinecone:003:073540a9c25c34cc"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 0.5,
+      "latency_ms": 232.9104000236839
+    },
+    {
+      "question_id": "q2",
+      "mode": "semantic",
+      "retrieved_ids": [
+        "redis:001:0056cc75ee859ff6",
+        "redis:002:2c67618835983b11",
+        "redis:003:461ef7ae430a272a",
+        "docker:002:ccd9d872459e7478",
+        "docker:001:df238243d2e4d25e"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "latency_ms": 261.61709998268634
+    },
+    {
+      "question_id": "q2",
+      "mode": "bm25",
+      "retrieved_ids": [
+        "redis:001:0056cc75ee859ff6",
+        "docker:002:ccd9d872459e7478",
+        "asyncio:002:37ff4a66670fa2f1",
+        "redis:002:2c67618835983b11",
+        "fastapi:001:dc033a7e7fa101d9"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "latency_ms": 2.351399976760149
+    },
+    {
+      "question_id": "q2",
+      "mode": "hybrid",
+      "retrieved_ids": [
+        "redis:001:0056cc75ee859ff6",
+        "redis:002:2c67618835983b11",
+        "docker:002:ccd9d872459e7478",
+        "asyncio:002:37ff4a66670fa2f1",
+        "redis:003:461ef7ae430a272a"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "latency_ms": 237.87760001141578
+    },
+    {
+      "question_id": "q3",
+      "mode": "semantic",
+      "retrieved_ids": [
+        "backups:002:c0485d1f11d4c8d4",
+        "backups:001:df09c2b2b0f5ba5d",
+        "postgresql:002:ef664a5360f1596e",
+        "pinecone:002:154f8467fcfee5fb",
+        "postgresql:003:af6f4842d35952c2"
+      ],
+      "precision_at_5": 0.6,
+      "recall_at_5": 1.0,
+      "latency_ms": 259.7119999118149
+    },
+    {
+      "question_id": "q3",
+      "mode": "bm25",
+      "retrieved_ids": [
+        "postgresql:002:ef664a5360f1596e",
+        "backups:001:df09c2b2b0f5ba5d",
+        "backups:002:c0485d1f11d4c8d4",
+        "seguridad:001:313e3d2f026201a5",
+        "docker:001:df238243d2e4d25e"
+      ],
+      "precision_at_5": 0.4,
+      "recall_at_5": 0.6666666666666666,
+      "latency_ms": 2.294900012202561
+    },
+    {
+      "question_id": "q3",
+      "mode": "hybrid",
+      "retrieved_ids": [
+        "backups:002:c0485d1f11d4c8d4",
+        "postgresql:002:ef664a5360f1596e",
+        "backups:001:df09c2b2b0f5ba5d",
+        "docker:001:df238243d2e4d25e",
+        "pinecone:002:154f8467fcfee5fb"
+      ],
+      "precision_at_5": 0.4,
+      "recall_at_5": 0.6666666666666666,
+      "latency_ms": 234.5636000391096
+    },
+    {
+      "question_id": "q4",
+      "mode": "semantic",
+      "retrieved_ids": [
+        "backups:001:df09c2b2b0f5ba5d",
+        "redis:003:461ef7ae430a272a",
+        "pinecone:002:154f8467fcfee5fb",
+        "redis:002:2c67618835983b11",
+        "redis:001:0056cc75ee859ff6"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "latency_ms": 235.92650005593896
+    },
+    {
+      "question_id": "q4",
+      "mode": "bm25",
+      "retrieved_ids": [
+        "redis:001:0056cc75ee859ff6",
+        "docker:001:df238243d2e4d25e",
+        "backups:001:df09c2b2b0f5ba5d",
+        "asyncio:002:37ff4a66670fa2f1",
+        "seguridad:001:313e3d2f026201a5"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "latency_ms": 2.3945000721141696
+    },
+    {
+      "question_id": "q4",
+      "mode": "hybrid",
+      "retrieved_ids": [
+        "backups:001:df09c2b2b0f5ba5d",
+        "redis:001:0056cc75ee859ff6",
+        "redis:003:461ef7ae430a272a",
+        "docker:002:ccd9d872459e7478",
+        "pinecone:002:154f8467fcfee5fb"
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "latency_ms": 237.71290003787726
+    },
+    {
+      "question_id": "q5",
+      "mode": "semantic",
+      "retrieved_ids": [
+        "pinecone:001:85e354c4bc87e5bb",
+        "pinecone:002:154f8467fcfee5fb",
+        "postgresql:002:ef664a5360f1596e",
+        "pinecone:003:073540a9c25c34cc",
+        "backups:001:df09c2b2b0f5ba5d"
+      ],
+      "precision_at_5": 0.4,
+      "recall_at_5": 0.6666666666666666,
+      "latency_ms": 242.51470004674047
+    },
+    {
+      "question_id": "q5",
+      "mode": "bm25",
+      "retrieved_ids": [
+        "pinecone:003:073540a9c25c34cc",
+        "pinecone:001:85e354c4bc87e5bb",
+        "asyncio:002:37ff4a66670fa2f1",
+        "pinecone:002:154f8467fcfee5fb",
+        "seguridad:003:331fa9ffbe7f5dc1"
+      ],
+      "precision_at_5": 0.4,
+      "recall_at_5": 0.6666666666666666,
+      "latency_ms": 2.49660003464669
+    },
+    {
+      "question_id": "q5",
+      "mode": "hybrid",
+      "retrieved_ids": [
+        "pinecone:001:85e354c4bc87e5bb",
+        "pinecone:003:073540a9c25c34cc",
+        "pinecone:002:154f8467fcfee5fb",
+        "seguridad:002:7cebeb21555de927",
+        "backups:001:df09c2b2b0f5ba5d"
+      ],
+      "precision_at_5": 0.6,
+      "recall_at_5": 1.0,
+      "latency_ms": 247.70119995810091
+    }
+  ],
+  "averages": {
+    "semantic": {
+      "precision_at_5": 0.32,
+      "recall_at_5": 0.8333333333333334,
+      "latency_ms": 242.30979999992996
+    },
+    "bm25": {
+      "precision_at_5": 0.28,
+      "recall_at_5": 0.7666666666666666,
+      "latency_ms": 2.902940008789301
+    },
+    "hybrid": {
+      "precision_at_5": 0.32,
+      "recall_at_5": 0.8333333333333334,
+      "latency_ms": 238.1531400140375
+    }
+  },
+  "latency_scope": "Consulta con modelo y recuperadores cargados; sin inicialización ni generación."
+}

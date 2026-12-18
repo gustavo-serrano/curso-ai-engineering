@@ -1,0 +1,124 @@
+{
+  "semántica híbrida RRF evaluación métricas modulo4": {
+    "sources": [
+      {
+        "source_id": "tecnica-recuperacion",
+        "title": "Búsqueda semántica, BM25 e híbrida RRF",
+        "text": "Material didáctico original basado en el módulo 4. La búsqueda semántica recupera documentos por cercanía entre embeddings y puede encontrar paráfrasis. BM25 ordena por evidencia léxica y es útil para identificadores y términos exactos. La búsqueda híbrida RRF fusiona",
+        "reference": "https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/README.md",
+        "dataset_id": null
+      },
+      {
+        "source_id": "experimento-modulo4",
+        "title": "Dataset de evaluación de recuperación semántica, BM25 e híbrida",
+        "text": "El dataset modulo4-evaluacion contiene los resultados observados en la pre-entrega 4: cinco preguntas, tres métodos semantic, bm25 y hybrid, Precision@5, Recall@5 y latencia en milisegundos. La unidad es chunk_id. La herramienta del analista puede recalcular los promedios",
+        "reference": "https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/results/evaluation.json",
+        "dataset_id": "modulo4-evaluacion"
+      },
+      {
+        "source_id": "pinecone",
+        "title": "pinecone",
+        "text": "## Recuperación híbrida y costos\n\nLa búsqueda semántica encuentra cercanía de significado usando embeddings y puede resolver paráfrasis que no comparten palabras. BM25 utiliza estadísticas léxicas y resulta útil para nombres de funciones, códigos de error y términos exactos. Reciprocal Rank Fusion combina posiciones en rankings sin asumir que los scores de BM25 y cosine tienen la misma escala. Con pesos iguales y constante sesenta, cada documento aporta la suma de 0.5 dividido por sesenta más su posición en cada lista. El sistema deduplica por chunk_id y selecciona cinco resultados después de reunir suficientes candidatos.",
+        "reference": "data/knowledge/pinecone.md",
+        "dataset_id": null
+      }
+    ],
+    "hits": [
+      {
+        "chunk_id": "tecnica-recuperacion-0-884cb7cbf4d5",
+        "source": {
+          "source_id": "tecnica-recuperacion",
+          "title": "Búsqueda semántica, BM25 e híbrida RRF",
+          "text": "Material didáctico original basado en el módulo 4. La búsqueda semántica recupera documentos por cercanía entre embeddings y puede encontrar paráfrasis. BM25 ordena por evidencia léxica y es útil para identificadores y términos exactos. La búsqueda híbrida RRF fusiona",
+          "reference": "https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/README.md",
+          "dataset_id": null
+        },
+        "cosine": 0.8948566262151969,
+        "bm25": 11.074485126356203,
+        "rrf_score": 0.01639344262295082
+      },
+      {
+        "chunk_id": "experimento-modulo4-0-533372c9aef0",
+        "source": {
+          "source_id": "experimento-modulo4",
+          "title": "Dataset de evaluación de recuperación semántica, BM25 e híbrida",
+          "text": "El dataset modulo4-evaluacion contiene los resultados observados en la pre-entrega 4: cinco preguntas, tres métodos semantic, bm25 y hybrid, Precision@5, Recall@5 y latencia en milisegundos. La unidad es chunk_id. La herramienta del analista puede recalcular los promedios",
+          "reference": "https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/results/evaluation.json",
+          "dataset_id": "modulo4-evaluacion"
+        },
+        "cosine": 0.885392629045086,
+        "bm25": 4.745719160699937,
+        "rrf_score": 0.015877016129032258
+      },
+      {
+        "chunk_id": "pinecone-4-3c8ac4c47db5",
+        "source": {
+          "source_id": "pinecone",
+          "title": "pinecone",
+          "text": "## Recuperación híbrida y costos\n\nLa búsqueda semántica encuentra cercanía de significado usando embeddings y puede resolver paráfrasis que no comparten palabras. BM25 utiliza estadísticas léxicas y resulta útil para nombres de funciones, códigos de error y términos exactos. Reciprocal Rank Fusion combina posiciones en rankings sin asumir que los scores de BM25 y cosine tienen la misma escala. Con pesos iguales y constante sesenta, cada documento aporta la suma de 0.5 dividido por sesenta más su posición en cada lista. El sistema deduplica por chunk_id y selecciona cinco resultados después de reunir suficientes candidatos.",
+          "reference": "data/knowledge/pinecone.md",
+          "dataset_id": null
+        },
+        "cosine": 0.8626102490457944,
+        "bm25": 4.9738407824535,
+        "rrf_score": 0.01562881562881563
+      }
+    ],
+    "corpus_version": "aae88e0ac2ba29b6631c767dd9055c7a680dd9ed783989e13c29ee70c3a5e8cd",
+    "strategy": "e5+bm25+rrf"
+  },
+  "FastAPI asincronía event loop": {
+    "sources": [
+      {
+        "source_id": "asyncio",
+        "title": "asyncio",
+        "text": "# Python asyncio: concurrencia cooperativa\n\nMaterial didáctico original. No es documentación oficial. Referencia: https://docs.python.org/3.12/library/asyncio-task.html\n\n## Event loop y operaciones bloqueantes\n\nEl event loop ejecuta tareas cooperativas en un hilo. Una coroutine cede el control cuando espera una operación asíncrona que todavía no está lista. Declarar una función con async def no convierte automáticamente su trabajo en no bloqueante. Si una coroutine invoca time.sleep, una biblioteca HTTP síncrona o una lectura lenta de disco, puede detener el avance de todas las solicitudes atendidas por ese loop. asyncio.sleep permite esperar un intervalo sin retener el hilo. Para red conviene utilizar clientes que implementen operaciones asíncronas y reutilizar sus conexiones dentro de su ciclo de vida.",
+        "reference": "data/knowledge/asyncio.md",
+        "dataset_id": null
+      },
+      {
+        "source_id": "fastapi",
+        "title": "fastapi",
+        "text": "# FastAPI: ciclo de vida y recursos compartidos\n\nMaterial didáctico original. Referencias: https://fastapi.tiangolo.com/advanced/events/ y https://fastapi.tiangolo.com/async/\n\n## Lifespan y dependencias\n\nEl parámetro lifespan de FastAPI recibe un gestor de contexto asíncrono. El código anterior al yield prepara recursos compartidos y el posterior libera esos recursos al apagar la aplicación. Un cliente HTTP o un pool de conexiones debería crearse una vez por proceso, en lugar de abrirse para cada solicitud. El bloque de limpieza debe ejecutarse incluso cuando una dependencia falla. El recurso puede exponerse mediante app.state y una dependencia que lo obtiene del objeto Request. Esto mantiene la construcción del cliente separada de las reglas de negocio y facilita sustituirlo durante las pruebas.",
+        "reference": "data/knowledge/fastapi.md",
+        "dataset_id": null
+      }
+    ],
+    "hits": [
+      {
+        "chunk_id": "asyncio-0-5d02fc44a988",
+        "source": {
+          "source_id": "asyncio",
+          "title": "asyncio",
+          "text": "# Python asyncio: concurrencia cooperativa\n\nMaterial didáctico original. No es documentación oficial. Referencia: https://docs.python.org/3.12/library/asyncio-task.html\n\n## Event loop y operaciones bloqueantes\n\nEl event loop ejecuta tareas cooperativas en un hilo. Una coroutine cede el control cuando espera una operación asíncrona que todavía no está lista. Declarar una función con async def no convierte automáticamente su trabajo en no bloqueante. Si una coroutine invoca time.sleep, una biblioteca HTTP síncrona o una lectura lenta de disco, puede detener el avance de todas las solicitudes atendidas por ese loop. asyncio.sleep permite esperar un intervalo sin retener el hilo. Para red conviene utilizar clientes que implementen operaciones asíncronas y reutilizar sus conexiones dentro de su ciclo de vida.",
+          "reference": "data/knowledge/asyncio.md",
+          "dataset_id": null
+        },
+        "cosine": 0.8836669956385079,
+        "bm25": 7.604598934624843,
+        "rrf_score": 0.01639344262295082
+      },
+      {
+        "chunk_id": "fastapi-0-f4b3c92e37df",
+        "source": {
+          "source_id": "fastapi",
+          "title": "fastapi",
+          "text": "# FastAPI: ciclo de vida y recursos compartidos\n\nMaterial didáctico original. Referencias: https://fastapi.tiangolo.com/advanced/events/ y https://fastapi.tiangolo.com/async/\n\n## Lifespan y dependencias\n\nEl parámetro lifespan de FastAPI recibe un gestor de contexto asíncrono. El código anterior al yield prepara recursos compartidos y el posterior libera esos recursos al apagar la aplicación. Un cliente HTTP o un pool de conexiones debería crearse una vez por proceso, en lugar de abrirse para cada solicitud. El bloque de limpieza debe ejecutarse incluso cuando una dependencia falla. El recurso puede exponerse mediante app.state y una dependencia que lo obtiene del objeto Request. Esto mantiene la construcción del cliente separada de las reglas de negocio y facilita sustituirlo durante las pruebas.",
+          "reference": "data/knowledge/fastapi.md",
+          "dataset_id": null
+        },
+        "cosine": 0.8821981753509649,
+        "bm25": 5.214769070432207,
+        "rrf_score": 0.015877016129032258
+      }
+    ],
+    "corpus_version": "aae88e0ac2ba29b6631c767dd9055c7a680dd9ed783989e13c29ee70c3a5e8cd",
+    "strategy": "e5+bm25+rrf"
+  },
+  "zxqvplkj 9988 ajzxxx": {
+    "sources": [],
+    "hits": [],
+    "corpus_version": "aae88e0ac2ba29b6631c767dd9055c7a680dd9ed783989e13c29ee70c3a5e8cd",
+    "strategy": "e5+bm25+rrf"
+  }
+}

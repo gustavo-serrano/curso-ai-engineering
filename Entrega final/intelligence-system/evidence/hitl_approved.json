@@ -1,0 +1,57 @@
+{
+  "created_at": "2026-12-18T18:33:18.153225+00:00",
+  "paused": {
+    "job_id": "67d1f2c9-d9bd-4572-8683-b31b829db18e",
+    "conversation_id": "e117ebe2-f5a9-42ee-ab31-91d002a9e691",
+    "question": "Investigá RRF y compará hybrid contra semantic con las métricas del módulo 4.",
+    "operation": "publish_report",
+    "batch_id": "hitl-demo",
+    "status": "WAITING_APPROVAL",
+    "created_at": "2026-12-18T18:32:43.932262+00:00",
+    "started_at": "2026-12-18T18:32:43.938525+00:00",
+    "finished_at": null,
+    "attempts": 1,
+    "answer": "El análisis recibido indica que el método híbrido (hybrid) y el método semántico (semantic) obtuvieron métricas de precisión y recall similares en el dataset de evaluación del módulo 4. Ambos métodos mostraron un empate en términos de calidad, lo que se refleja en la conclusión del documento de limitaciones y evaluación. No se puede inferir que el híbrido mejore las métricas medias, ya que no se han realizado pruebas estadísticas para validar estas conclusiones. Además, el análisis está limitado por la cantidad de preguntas en el corpus de práctica (sólo cinco preguntas), lo que impide generalizar los resultados. La latencia de una ejecución sin repeticiones también es un factor limitante en este análisis.\n\n| Método | Precision@5 | Recall@5 | Latencia media (ms) |\n|---|---:|---:|---:|\n| semantic | 0.3200 | 0.8333 | 242.31 |\n| bm25 | 0.2800 | 0.7667 | 2.90 |\n| hybrid | 0.3200 | 0.8333 | 238.15 |\n\nLa calidad media empata en este dataset. Basado en el análisis recibido, no se recomienda hacer una afirmación sobre la mejora del híbrido sobre el semántico. Dado que ambas técnicas mostraron resultados similares, se recomienda mantener un enfoque equilibrado y considerar otros factores, como la eficiencia y la simplicidad, al elegir entre ambos métodos.\n\nLimitaciones: Sólo cinco preguntas del corpus de práctica; no generalizar. Latencia de una ejecución sin repeticiones estadísticas. La medición excluye inicialización y generación del LLM.\n\nFuentes:\n- [experimento-modulo4](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/results/evaluation.json)\n- [limites-evaluacion](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/VERIFICATION.md)",
+    "error": null,
+    "interrupt": {
+      "action": "publish_report",
+      "critical": true,
+      "reason": "Escribir un informe es un efecto secundario.",
+      "job_id": "67d1f2c9-d9bd-4572-8683-b31b829db18e",
+      "preview": "El análisis recibido indica que el método híbrido (hybrid) y el método semántico (semantic) obtuvieron métricas de precisión y recall similares en el dataset de evaluación del módulo 4. Ambos métodos mostraron un empate en términos de calidad, lo que se refleja en la conclusión del documento de limitaciones y evaluación. No se puede inferir que el híbrido mejore las métricas medias, ya que no se han realizado pruebas estadísticas para validar estas conclusiones. Además, el análisis está limitado"
+    },
+    "approval": null,
+    "trace_id": "661253aee36fcec7e654227dd190a9d8",
+    "report_path": null,
+    "token_usage": {
+      "input_tokens": 5203,
+      "output_tokens": 591
+    }
+  },
+  "result": {
+    "job_id": "67d1f2c9-d9bd-4572-8683-b31b829db18e",
+    "conversation_id": "e117ebe2-f5a9-42ee-ab31-91d002a9e691",
+    "question": "Investigá RRF y compará hybrid contra semantic con las métricas del módulo 4.",
+    "operation": "publish_report",
+    "batch_id": "hitl-demo",
+    "status": "DONE",
+    "created_at": "2026-12-18T18:32:43.932262+00:00",
+    "started_at": "2026-12-18T18:32:43.938525+00:00",
+    "finished_at": "2026-12-18T18:33:16.211354+00:00",
+    "attempts": 2,
+    "answer": "El análisis recibido indica que el método híbrido (hybrid) y el método semántico (semantic) obtuvieron métricas de precisión y recall similares en el dataset de evaluación del módulo 4. Ambos métodos mostraron un empate en términos de calidad, lo que se refleja en la conclusión del documento de limitaciones y evaluación. No se puede inferir que el híbrido mejore las métricas medias, ya que no se han realizado pruebas estadísticas para validar estas conclusiones. Además, el análisis está limitado por la cantidad de preguntas en el corpus de práctica (sólo cinco preguntas), lo que impide generalizar los resultados. La latencia de una ejecución sin repeticiones también es un factor limitante en este análisis.\n\n| Método | Precision@5 | Recall@5 | Latencia media (ms) |\n|---|---:|---:|---:|\n| semantic | 0.3200 | 0.8333 | 242.31 |\n| bm25 | 0.2800 | 0.7667 | 2.90 |\n| hybrid | 0.3200 | 0.8333 | 238.15 |\n\nLa calidad media empata en este dataset. Basado en el análisis recibido, no se recomienda hacer una afirmación sobre la mejora del híbrido sobre el semántico. Dado que ambas técnicas mostraron resultados similares, se recomienda mantener un enfoque equilibrado y considerar otros factores, como la eficiencia y la simplicidad, al elegir entre ambos métodos.\n\nLimitaciones: Sólo cinco preguntas del corpus de práctica; no generalizar. Latencia de una ejecución sin repeticiones estadísticas. La medición excluye inicialización y generación del LLM.\n\nFuentes:\n- [experimento-modulo4](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/results/evaluation.json)\n- [limites-evaluacion](https://github.com/gustavo-serrano/curso-ai-engineering/blob/main/Modulo%204/pre-entrega-4/VERIFICATION.md)",
+    "error": null,
+    "interrupt": null,
+    "approval": {
+      "approved": true,
+      "approver": "demo-external-reviewer"
+    },
+    "trace_id": "d03bbeaa09e9b3c39fce2214bec0903b",
+    "report_path": "67d1f2c9-d9bd-4572-8683-b31b829db18e.md",
+    "token_usage": {
+      "input_tokens": 5203,
+      "output_tokens": 591
+    }
+  },
+  "approval_from": "external_demo_client"
+}
